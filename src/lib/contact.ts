@@ -11,6 +11,10 @@ const MIN_PHONE_DIGITS = 9;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE_PATTERN = /^\+?[\d\s/()-]+$/;
 
+export function isEmail(value: string): boolean {
+  return EMAIL_PATTERN.test(value.trim());
+}
+
 export function isEmailOrPhone(value: string): boolean {
   const trimmed = value.trim();
   if (EMAIL_PATTERN.test(trimmed)) return true;

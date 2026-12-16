@@ -1,5 +1,6 @@
 import { validateContact, type ContactErrors, type ContactInput } from '../lib/contact';
 import { isServiceKey, serviceFromQuery } from '../lib/preselect';
+import { buildSubmission, isSuccess } from '../lib/web3forms';
 
 const MESSAGES = {
   sending: 'Odosielame…',
@@ -39,18 +40,26 @@ function preselect(form: HTMLFormElement, key: string): void {
   if (select && isServiceKey(key)) select.value = key;
 }
 
-async function submit(form: HTMLFormElement, endpoint: string): Promise<void> {
+async function submit(form: HTMLFormElement, endpoint: string, accessKey: string): Promise<void> {
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
   button?.setAttribute('disabled', '');
   setStatus(form, 'info', MESSAGES.sending);
+  const data = new FormData(form);
+  const service = String(data.get('sluzba') ?? '');
+  const enquiry = {
+    ...readInput(form),
+    sluzba: service,
+    botcheck: String(data.get('botcheck') ?? ''),
+    page: window.location.pathname,
+  };
   try {
     const response = await fetch(endpoint, {
       method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json' },
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(buildSubmission(enquiry, accessKey)),
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const service = String(new FormData(form).get('sluzba') ?? '');
+    const body: unknown = await response.json().catch(() => null);
+    if (!isSuccess(response.status, body)) throw new Error(`Form service answered HTTP ${response.status}`);
     form.reset();
     setStatus(form, 'ok', MESSAGES.ok);
     document.dispatchEvent(new CustomEvent('legia:lead', { detail: { service } }));
@@ -99,10 +108,11 @@ export function initContactForm(): void {
       return;
     }
     const endpoint = form.dataset.endpoint ?? '';
-    if (!endpoint) {
+    const accessKey = form.dataset.accessKey ?? '';
+    if (!endpoint || !accessKey) {
       setStatus(form, 'info', MESSAGES.notConnected);
       return;
     }
-    void submit(form, endpoint);
+    void submit(form, endpoint, accessKey);
   });
 }

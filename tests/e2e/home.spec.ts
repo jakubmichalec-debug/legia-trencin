@@ -39,12 +39,38 @@ test.describe('home page', () => {
     await expect(page.locator('#f-meno')).toBeFocused();
   });
 
-  test('a valid submit without a configured service tells the visitor to call', async ({ page }) => {
+  test('a valid enquiry is sent to Web3Forms as a readable e-mail', async ({ page }) => {
+    let sent: Record<string, string> | null = null;
+    await page.route('https://api.web3forms.com/submit', async (route) => {
+      sent = route.request().postDataJSON();
+      await route.fulfill({ status: 200, contentType: 'application/json', body: '{"success":true}' });
+    });
+    await page.goto('/#kontakt');
+    await page.locator('#f-meno').fill('Ján Novák');
+    await page.locator('#f-kontakt').fill('jan@firma.sk');
+    await page.locator('#f-sluzba').selectOption('ekasa');
+    await page.getByRole('button', { name: 'Odoslať požiadavku' }).click();
+    await expect(page.locator('[data-form-status]')).toContainText('Ďakujeme, ozveme sa vám');
+    await expect(page.locator('#f-meno')).toHaveValue('');
+    expect(sent).toMatchObject({
+      access_key: '00000000-0000-4000-8000-000000000000',
+      subject: 'Dopyt z webu – eKasa a pokladničné systémy',
+      email: 'jan@firma.sk',
+      Meno: 'Ján Novák',
+      Stránka: '/',
+    });
+  });
+
+  test('when sending fails, the visitor keeps the text and is told to call', async ({ page }) => {
+    await page.route('https://api.web3forms.com/submit', (route) =>
+      route.fulfill({ status: 400, contentType: 'application/json', body: '{"success":false,"message":"Invalid"}' }),
+    );
     await page.goto('/#kontakt');
     await page.locator('#f-meno').fill('Ján Novák');
     await page.locator('#f-kontakt').fill('0905 123 456');
     await page.getByRole('button', { name: 'Odoslať požiadavku' }).click();
-    await expect(page.locator('[data-form-status]')).toContainText('Formulár zatiaľ nie je pripojený');
+    await expect(page.locator('[data-form-status]')).toContainText('nepodarilo odoslať');
+    await expect(page.locator('#f-meno')).toHaveValue('Ján Novák');
   });
 
   test('every internal link resolves (no 404s)', async ({ page, request }) => {

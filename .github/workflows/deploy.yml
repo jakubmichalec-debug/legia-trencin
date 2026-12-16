@@ -1,8 +1,8 @@
 # Builds the site and publishes it to GitHub Pages on every push to main.
 # Optional repository variables (Settings → Secrets and variables → Actions → Variables):
 #   PUBLIC_GA_ID          Google Analytics 4 measurement ID (G-XXXXXXXXXX)
-#   PUBLIC_FORM_ENDPOINT  contact form service URL
-#   PUBLIC_FORM_KEY       contact form service public key
+#   PUBLIC_FORM_KEY       Web3Forms access key (contact form)
+#   PUBLIC_FORM_ENDPOINT  optional, defaults to Web3Forms
 name: Deploy to GitHub Pages
 
 on:

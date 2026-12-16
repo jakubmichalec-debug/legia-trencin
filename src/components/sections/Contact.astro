@@ -3,15 +3,14 @@ import Icon from '../Icon.astro';
 import { company, addressLine } from '../../data/company';
 import { SERVICE_OPTIONS } from '../../lib/preselect';
 import { MAX_MESSAGE_LENGTH } from '../../lib/contact';
+import { formKey, formEndpoint } from '../../data/form';
 
 interface Props {
   /** Service selected in the form when the page loads. */
   service?: string;
 }
 const { service } = Astro.props;
-const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
-const formKey = import.meta.env.PUBLIC_FORM_KEY ?? '';
-const configured = endpoint.length > 0;
+const configured = formEndpoint.length > 0;
 ---
 <section class="section section--dark contact" id="kontakt" aria-labelledby="kontakt-title">
   <div class="container contact__grid">
@@ -22,13 +21,15 @@ const configured = endpoint.length > 0;
       <form
         class="form"
         method="post"
-        action={configured ? endpoint : undefined}
+        action={configured ? formEndpoint : undefined}
         novalidate
         data-contact-form
-        data-endpoint={endpoint}
+        data-endpoint={formEndpoint}
+        data-access-key={formKey}
       >
         {formKey && <input type="hidden" name="access_key" value={formKey} />}
-        <input type="hidden" name="subject" value="Dopyt z webu legia.sk" />
+        <input type="hidden" name="subject" value="Dopyt z webu" />
+        <input type="hidden" name="from_name" value="Web LEGIA a.s." />
         <div class="form__hp" aria-hidden="true">
           <label for="f-web">Nevypĺňajte</label>
           <input id="f-web" name="botcheck" type="text" tabindex="-1" autocomplete="off" />
