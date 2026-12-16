@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/page/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Trust from '../components/sections/Trust.astro';
+import Contact from '../components/sections/Contact.astro';
+import { company, addressLine } from '../data/company';
+import { yearsSince } from '../lib/years';
+
+const years = yearsSince(company.foundedYear);
+
+/** From the original legia.sk "O nás" and "Ocenenia" pages. */
+const milestones = [
+  { year: '1991', text: 'Vzniká LEGIA s.r.o. s cieľom budovať kvalitné siete, príťažlivý softvér a poskytovať nadštandardné služby.' },
+  { year: '1994', text: 'Spoločnosť sa transformuje na akciovú spoločnosť LEGIA a.s.' },
+  { year: '2020', text: 'Získavame stupeň A v hodnotení dôveryhodnosti od spoločnosti Bisnode v spolupráci s Hospodárskymi novinami.' },
+  { year: 'Dnes', text: `${years} rokov na trhu. Informačný systém PIS, servis, pokladnice, siete aj kamery pre firmy, prevádzky a samosprávu.` },
+];
+
+const activities = [
+  { text: 'tvorba ekonomického softvéru podľa požiadaviek zákazníka', href: '/informacny-system-pis', icon: 'layout-grid' },
+  { text: 'servis výpočtovej techniky – notebooky, počítače, kopírky – aj u zákazníka', href: '/servis', icon: 'wrench' },
+  { text: 'servis a predaj registračných pokladníc, fiškálnych modulov a zariadení obchodných interiérov', href: '/ekasa', icon: 'receipt' },
+  { text: 'návrh, inštalácia, konfigurácia a správa počítačových sietí', href: '/siete', icon: 'network' },
+  { text: 'predaj a realizácia zabezpečovacích a monitorovacích kamerových systémov', href: '/zabezpecovacie-systemy', icon: 'cctv' },
+  { text: 'maloobchod s výpočtovou technikou', href: '/kancelarska-technika', icon: 'monitor-cog' },
+  { text: 'predaj spotrebného materiálu pre atramentové a laserové tlačiarne', href: '/kancelarska-technika#tlac', icon: 'printer' },
+];
+---
+<Base
+  title="O nás | LEGIA a.s. Trenčín"
+  description={`LEGIA a.s. pôsobí v Trenčíne od roku ${company.foundedYear}, od roku ${company.jointStockSince} ako akciová spoločnosť. Vlastný informačný systém PIS, servis, pokladnice, siete a kamery.`}
+  contactOnPage
+>
+  <PageHero
+    title="O nás"
+    lead={`Sme trenčianska IT firma. Od roku ${company.foundedYear} staviame siete, vyvíjame vlastný softvér a staráme sa o techniku firiem, prevádzok aj samospráv.`}
+    crumbs={[{ label: 'O nás' }]}
+  >
+    <ol class="timeline" slot="aside">
+      {milestones.map((m) => (
+        <li class="timeline__item">
+          <span class="timeline__year">{m.year}</span>
+          <p>{m.text}</p>
+        </li>
+      ))}
+    </ol>
+  </PageHero>
+
+  <section class="section" aria-labelledby="cinnost-title">
+    <div class="container about">
+      <div class="about__intro">
+        <h2 id="cinnost-title">Čomu sa venujeme</h2>
+        <p>
+          Okrem predaja kancelárskej a telekomunikačnej techniky, spotrebného materiálu a servisu dodávame vlastné
+          informačné systémy, čo najviac prispôsobené potrebám zákazníka.
+        </p>
+        <p class="about__quote">
+          Našou hlavnou prioritou ste vy, naši zákazníci – bez ohľadu na veľkosť firmy, podniku či objem spolupráce.
+        </p>
+      </div>
+      <ul class="acts">
+        {activities.map((a, i) => (
+          <li data-reveal style={`--reveal-i:${i}`}>
+            <a class="acts__row" href={a.href}>
+              <Icon name={a.icon} size={22} />
+              <span>{a.text}</span>
+              <Icon name="arrow-right" size={18} class="acts__go" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <div class="section--steel"><Trust /></div>
+
+  <section class="section company" aria-labelledby="udaje-title">
+    <div class="container">
+      <h2 id="udaje-title" class="company__title">Fakturačné údaje</h2>
+      <dl class="company__list">
+        <div><dt>Obchodné meno</dt><dd>{company.name}</dd></div>
+        <div><dt>Sídlo</dt><dd>{addressLine}</dd></div>
+        <div><dt>IČO</dt><dd>{company.ico}</dd></div>
+        <div><dt>DIČ</dt><dd>{company.dic}</dd></div>
+      </dl>
+      <p class="company__docs">
+        <a href="/docs/vop-legia.pdf"><Icon name="file-text" size={18} />Všeobecné obchodné podmienky (PDF)</a>
+        <a href="/docs/cennik.pdf"><Icon name="file-text" size={18} />Cenník služieb (PDF)</a>
+      </p>
+    </div>
+  </section>
+
+  <Contact />
+</Base>
+
+<style>
+  .timeline { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; }
+  .timeline__item { position: relative; display: grid; grid-template-columns: 4.5rem 1fr; gap: var(--space-4); padding: 0 0 var(--space-5); }
+  .timeline__item::before {
+    content: ''; position: absolute; left: 4.5rem; top: 0.45rem; bottom: -0.45rem; width: 2px;
+    margin-left: calc(var(--space-4) * -0.5 - 1px); background: var(--c-rule);
+  }
+  .timeline__item:last-child::before { display: none; }
+  .timeline__year { font-weight: 790; font-stretch: var(--wide); font-size: var(--fs-md); line-height: 1.2; }
+  .timeline__item:last-child .timeline__year { color: var(--c-red); }
+  .timeline p { color: var(--c-ink-soft); line-height: 1.5; }
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline__item { animation: tl-in 560ms var(--ease-out) both; }
+    .timeline__item:nth-child(2) { animation-delay: 90ms; }
+    .timeline__item:nth-child(3) { animation-delay: 180ms; }
+    .timeline__item:nth-child(4) { animation-delay: 270ms; }
+  }
+  @keyframes tl-in { from { opacity: 0; transform: translateY(12px); } }
+
+  .about { display: grid; gap: var(--space-7); }
+  .about__intro p { margin-top: var(--space-5); max-width: 34rem; font-size: var(--fs-md); line-height: 1.55; color: var(--c-ink-soft); }
+  .about__quote { padding-left: var(--space-5); border-left: 3px solid var(--c-red); color: var(--c-ink) !important; font-weight: 560; }
+  .acts { border-top: 1px solid var(--c-rule); }
+  .acts li { border-bottom: 1px solid var(--c-rule); }
+  .acts__row {
+    display: grid; grid-template-columns: auto 1fr auto; gap: var(--space-4); align-items: center;
+    padding: var(--space-4) var(--space-2); text-decoration: none; line-height: 1.45;
+    transition: background-color var(--t-fast) ease;
+  }
+  .acts__row span::first-letter { text-transform: uppercase; }
+  .acts__row > :global(.icon:first-child) { color: var(--c-red); }
+  .acts__row :global(.acts__go) { color: var(--c-cable); transition: transform var(--t-fast) var(--ease-out), color var(--t-fast) ease; }
+  .acts__row:hover { background: var(--c-steel); }
+  .acts__row:hover :global(.acts__go) { color: var(--c-red); transform: translateX(3px); }
+
+  .company__title { font-size: var(--fs-xl); margin-bottom: var(--space-5); }
+  .company__list { display: grid; gap: 0; margin: 0; max-width: 40rem; border-top: 1px solid var(--c-rule); }
+  .company__list div { display: grid; grid-template-columns: 10rem 1fr; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--c-rule); }
+  .company__list dt { color: var(--c-ink-soft); }
+  .company__list dd { margin: 0; font-weight: 600; }
+  .company__docs { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-6); margin-top: var(--space-5); }
+  .company__docs a { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--c-blue-text); font-weight: 600; }
+
+  @media (min-width: 64rem) {
+    .about { grid-template-columns: 0.9fr 1.1fr; gap: var(--space-8); align-items: start; }
+    .about__intro { position: sticky; top: calc(4rem + var(--space-6)); }
+  }
+</style>

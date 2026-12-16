@@ -1,0 +1,175 @@
+---
+import Icon from '../Icon.astro';
+import { company, addressLine } from '../../data/company';
+import { SERVICE_OPTIONS } from '../../lib/preselect';
+import { MAX_MESSAGE_LENGTH } from '../../lib/contact';
+
+interface Props {
+  /** Service selected in the form when the page loads. */
+  service?: string;
+}
+const { service } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const formKey = import.meta.env.PUBLIC_FORM_KEY ?? '';
+const configured = endpoint.length > 0;
+---
+<section class="section section--dark contact" id="kontakt" aria-labelledby="kontakt-title">
+  <div class="container contact__grid">
+    <div class="contact__form-wrap">
+      <h2 id="kontakt-title">Napíšte nám, čo potrebujete</h2>
+      <p class="contact__lead">Ponuka je nezáväzná. Ozveme sa vám v pracovnom čase čo najskôr.</p>
+
+      <form
+        class="form"
+        method="post"
+        action={configured ? endpoint : undefined}
+        novalidate
+        data-contact-form
+        data-endpoint={endpoint}
+      >
+        {formKey && <input type="hidden" name="access_key" value={formKey} />}
+        <input type="hidden" name="subject" value="Dopyt z webu legia.sk" />
+        <div class="form__hp" aria-hidden="true">
+          <label for="f-web">Nevypĺňajte</label>
+          <input id="f-web" name="botcheck" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <label for="f-meno">Meno a priezvisko</label>
+          <input id="f-meno" name="meno" type="text" autocomplete="name" required aria-describedby="e-meno" />
+          <p class="field__error" id="e-meno" data-error-for="meno" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-kontakt">Telefón alebo e-mail</label>
+          <input id="f-kontakt" name="kontakt" type="text" autocomplete="on" required aria-describedby="e-kontakt" />
+          <p class="field__error" id="e-kontakt" data-error-for="kontakt" aria-live="polite"></p>
+        </div>
+
+        <div class="field">
+          <label for="f-sluzba">S čím vám môžeme pomôcť</label>
+          <select id="f-sluzba" name="sluzba">
+            <option value="">Vyberte službu (nepovinné)</option>
+            {SERVICE_OPTIONS.map((o) => <option value={o.key} selected={o.key === service}>{o.label}</option>)}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-sprava">Správa <span class="field__opt">(nepovinné)</span></label>
+          <textarea id="f-sprava" name="sprava" rows="4" maxlength={MAX_MESSAGE_LENGTH} aria-describedby="e-sprava"></textarea>
+          <p class="field__error" id="e-sprava" data-error-for="sprava" aria-live="polite"></p>
+        </div>
+
+        <p class="form__privacy">
+          Údaje z formulára použijeme len na vybavenie vašej požiadavky.
+          Viac v časti <a href="/ochrana-osobnych-udajov">Ochrana osobných údajov</a>.
+        </p>
+
+        <button class="form__submit" type="submit"><Icon name="mail" size={18} /><span>Odoslať požiadavku</span></button>
+
+        {!configured && (
+          <p class="form__notice" role="note">
+            Formulár zatiaľ nie je pripojený. Zavolajte nám na <a href={company.phoneHref}>{company.phoneDisplay}</a>
+            alebo napíšte na <a href={`mailto:${company.email}`}>{company.email}</a>.
+          </p>
+        )}
+        <p class="form__status" data-form-status role="status" aria-live="polite"></p>
+      </form>
+    </div>
+
+    <aside class="contact__info" aria-label="Kontaktné údaje">
+      <ul class="info">
+        <li><Icon name="phone" size={20} /><a href={company.phoneHref}>{company.phoneDisplay}</a></li>
+        <li><Icon name="mail" size={20} /><a href={`mailto:${company.email}`}>{company.email}</a></li>
+        <li><Icon name="map-pin" size={20} /><span>{company.name}<br />{addressLine}</span></li>
+        <li><Icon name="clock" size={20} /><span>{company.hours.label}</span></li>
+      </ul>
+
+      <div class="map" data-map>
+        <div class="map__placeholder">
+          <svg class="map__art" viewBox="0 0 400 220" aria-hidden="true">
+            <rect width="400" height="220" fill="#2f3336" />
+            <path d="M-10 160 C80 140 140 170 220 120 S360 70 420 90" stroke="#3d4347" stroke-width="22" fill="none" />
+            <path d="M60 -10 L120 230 M250 -10 L210 230 M-10 60 L410 40" stroke="#3a3f43" stroke-width="10" fill="none" />
+            <path d="M-10 160 C80 140 140 170 220 120 S360 70 420 90" stroke="#0085c9" stroke-opacity=".55" stroke-width="3" fill="none" />
+            <g transform="translate(214 96)"><circle r="18" fill="#e61d25" opacity=".25" /><circle r="8" fill="#e61d25" /><circle r="3" fill="#fff" /></g>
+          </svg>
+          <div class="map__actions">
+            <button type="button" class="map__btn" data-map-load data-src={company.mapsEmbed}>Zobraziť mapu</button>
+            <a class="map__btn map__btn--ghost" href={company.mapsDirections} rel="noopener"><Icon name="navigation" size={16} />Naplánovať trasu</a>
+          </div>
+        </div>
+        <p class="map__note">Mapa sa načíta od Google až po kliknutí. Google pritom môže použiť cookies.</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .contact__grid { display: grid; gap: var(--space-8); }
+  .contact__lead { margin-top: var(--space-4); color: var(--c-on-dark-soft); font-size: var(--fs-md); }
+
+  .form {
+    display: grid; gap: var(--space-4); margin-top: var(--space-6);
+    padding: var(--space-6); background: var(--c-paper); color: var(--c-ink); border-radius: var(--r-lg);
+  }
+  .form__hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .field { display: grid; gap: 0.35rem; }
+  .field label { font-weight: 640; font-size: var(--fs-sm); }
+  .field__opt { font-weight: 400; color: var(--c-ink-soft); }
+  .field input, .field select, .field textarea {
+    width: 100%; min-height: 3rem; padding: 0.7rem 0.85rem;
+    font: inherit; color: inherit; background: var(--c-paper);
+    border: 1.5px solid var(--c-cable); border-radius: var(--r-sm);
+    transition: border-color var(--t-fast) ease, box-shadow var(--t-fast) ease;
+  }
+  .field textarea { resize: vertical; min-height: 7rem; }
+  .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--c-blue-text); box-shadow: 0 0 0 3px rgb(0 133 201 / 0.25); }
+  .field [aria-invalid='true'] { border-color: var(--c-red); }
+  .field__error { min-height: 0; color: var(--c-red-press); font-size: var(--fs-sm); font-weight: 560; }
+  .field__error:empty { display: none; }
+  .form__privacy { font-size: var(--fs-xs); color: var(--c-ink-soft); }
+  .form__submit {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+    min-height: 3.25rem; padding-inline: var(--space-6); border: 0; border-radius: var(--r-sm);
+    background: var(--c-red); color: #fff; font: inherit; font-weight: 680; font-stretch: var(--semi-wide);
+    cursor: pointer; transition: background-color var(--t-fast) ease, transform var(--t-fast) var(--ease-out);
+  }
+  .form__submit:hover { background: var(--c-red-press); }
+  .form__submit:active { transform: scale(0.97); }
+  .form__submit[disabled] { opacity: 0.6; cursor: progress; }
+  .form__notice { padding: var(--space-3) var(--space-4); background: var(--c-steel); border-left: 3px solid var(--c-blue); font-size: var(--fs-sm); }
+  .form__status:empty { display: none; }
+  .form__status { padding: var(--space-3) var(--space-4); border-radius: var(--r-sm); font-weight: 600; }
+  .form__status[data-state='ok'] { background: #e7f6ec; color: #145c2e; }
+  .form__status[data-state='error'] { background: #fdecec; color: var(--c-red-press); }
+
+  .info { display: grid; gap: var(--space-4); font-size: var(--fs-md); }
+  .info li { display: flex; gap: var(--space-3); align-items: flex-start; }
+  .info :global(.icon) { color: var(--c-red); margin-top: 0.25rem; }
+  .info a { color: #fff; text-decoration: none; font-weight: 640; }
+  .info a:hover { text-decoration: underline; }
+
+  .map { margin-top: var(--space-7); }
+  .map__placeholder, .map :global(iframe) { position: relative; width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: var(--r-lg); overflow: hidden; }
+  .map__art { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .map__actions { position: absolute; left: var(--space-4); bottom: var(--space-4); display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .map__btn {
+    display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.75rem; padding: 0.5rem 1rem;
+    border: 0; border-radius: var(--r-sm); background: #fff; color: var(--c-ink);
+    font: inherit; font-weight: 640; font-size: var(--fs-sm); text-decoration: none; cursor: pointer;
+  }
+  .map__btn--ghost { background: rgb(0 0 0 / 0.45); color: #fff; }
+  .map__note { margin-top: var(--space-2); font-size: var(--fs-xs); color: var(--c-on-dark-soft); }
+
+  @media (min-width: 64rem) {
+    .contact__grid { grid-template-columns: 1.15fr 0.85fr; align-items: start; gap: var(--space-9); }
+    .contact__info { padding-top: 9.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce) { .form__submit:active { transform: none; } }
+</style>
+
+<script>
+  import { initContactForm } from '../../scripts/contact-form';
+  initContactForm();
+</script>

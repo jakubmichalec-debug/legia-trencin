@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import heroImage from '../../assets/photos/hero-technik.jpg';
+import { company } from '../../data/company';
+import { heroTicks } from '../../data/proof';
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="container hero__grid">
+    <div class="hero__copy">
+      <h1 id="hero-title" class="hero__title">IT pre vašu firmu v&nbsp;Trenčíne. Od informačného systému po servis.</h1>
+      <p class="hero__sub">
+        Vyvíjame vlastný informačný systém PIS a staráme sa o počítače, pokladnice eKasa, siete aj kamery.
+        Od roku {company.foundedYear} &ndash; jeden partner a jedno telefónne číslo.
+      </p>
+      <div class="hero__actions">
+        <Button href="#kontakt">Nezáväzná ponuka</Button>
+        <Button href={company.phoneHref} variant="secondary" icon="phone">{company.phoneDisplay}</Button>
+      </div>
+      <ul class="hero__ticks">
+        {heroTicks.map((tick) => <li><Icon name="check" size={18} />{tick}</li>)}
+      </ul>
+    </div>
+
+    <figure class="hero__media">
+      <Image
+        src={heroImage}
+        alt="Technik montuje grafickú kartu do počítačovej skrinky"
+        widths={[480, 720, 960, 1280]}
+        sizes="(min-width: 64rem) 44vw, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="hero__img"
+      />
+    </figure>
+  </div>
+</section>
+
+<style>
+  .hero { padding-block: var(--space-7) var(--space-8); overflow: clip; }
+  .hero__grid { display: grid; gap: var(--space-7); align-items: center; }
+  .hero__title { font-size: clamp(2.1rem, 1.1rem + 3.4vw, 3.55rem); font-weight: 790; line-height: 1.04; letter-spacing: -0.025em; max-width: 19ch; }
+  .hero__sub { margin-top: var(--space-5); max-width: 34rem; font-size: var(--fs-md); line-height: 1.5; color: var(--c-ink-soft); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+  .hero__ticks { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); margin-top: var(--space-6); font-size: var(--fs-sm); font-weight: 560; }
+  .hero__ticks li { display: inline-flex; align-items: center; gap: 0.4rem; }
+  .hero__ticks :global(.icon) { color: var(--c-red); }
+
+  .hero__media { margin: 0; position: relative; }
+  .hero__img {
+    width: 100%; aspect-ratio: 4 / 3; object-fit: cover;
+    border-radius: var(--r-lg);
+    /* angled lower-left corner, echoing the diagonal of the LEGIA "A" */
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 14% 100%, 0 82%);
+  }
+
+  @media (min-width: 64rem) {
+    .hero { padding-block: var(--space-8) var(--space-9); }
+    .hero__grid { grid-template-columns: 1.08fr 0.92fr; gap: var(--space-8); }
+    .hero__img { aspect-ratio: 5 / 6; }
+  }
+
+  /* One orchestrated load sequence. The H1 is never delayed (LCP). */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero__sub, .hero__actions, .hero__ticks { animation: rise 520ms var(--ease-out) both; }
+    .hero__sub { animation-delay: 80ms; }
+    .hero__actions { animation-delay: 160ms; }
+    .hero__ticks { animation-delay: 240ms; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    .hero__img { animation: settle 1400ms var(--ease-out) both; }
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+      .hero__media { animation: drift linear both; animation-timeline: scroll(root block); animation-range: 0 100vh; }
+    }
+  }
+  @keyframes drift { to { transform: translateY(3rem); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  @keyframes settle { from { opacity: 0.001; transform: scale(1.04); } }
+</style>

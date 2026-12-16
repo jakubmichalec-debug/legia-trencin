@@ -1,0 +1,61 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { packages } from '../../data/packages';
+import firmaImg from '../../assets/photos/firma-tim.jpg';
+import prevadzkaImg from '../../assets/photos/prevadzka-platba.jpg';
+
+const images = {
+  firma: { src: firmaImg, alt: 'Kolegovia v kancelárii spolu pracujú pri notebookoch' },
+  prevadzka: { src: prevadzkaImg, alt: 'Zákazníčka platí kartou pri pokladnici v kaviarni' },
+} as const;
+---
+<section class="section" id="balicky" aria-labelledby="balicky-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="balicky-title">Všetko podstatné v jednom balíku</h2>
+      <p>Povedzte nám, čo prevádzkujete. Zostavíme riešenie, ktoré do seba zapadá, a postaráme sa oň aj po inštalácii.</p>
+    </div>
+
+    <div class="packs">
+      {packages.map((p, i) => (
+        <div class="pack-wrap" data-reveal style={`--reveal-i:${i}`}>
+        <article class="pack" data-tilt>
+          <div class="pack__media"><Image src={images[p.image].src} alt={images[p.image].alt} widths={[480, 720, 960]} sizes="(min-width: 64rem) 36rem, 100vw" class="pack__img settle" /></div>
+          <div class="pack__body">
+            <h3 class="pack__title"><Icon name={p.image === 'firma' ? 'building-2' : 'shopping-bag'} size={22} />{p.title}</h3>
+            <p class="pack__for">{p.forWhom}</p>
+            <ul class="pack__items">
+              {p.items.map((item) => <li><Icon name="check" size={18} />{item}</li>)}
+            </ul>
+            <Button href="#kontakt" service={p.key} variant="secondary">Chcem ponuku</Button>
+          </div>
+        </article>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .packs { display: grid; gap: var(--space-6); }
+  .pack-wrap { display: flex; }
+  .pack {
+    flex: 1; display: flex; flex-direction: column; background: var(--c-paper); border: 1px solid var(--c-rule); border-radius: var(--r-lg); overflow: hidden;
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform var(--t-base) var(--ease-out), box-shadow var(--t-base) ease;
+  }
+  .pack:global(.is-tilting) { transition-duration: 80ms, var(--t-base); box-shadow: 0 28px 50px -30px rgb(37 40 42 / 0.45); }
+  .pack__media { overflow: hidden; }
+  .pack__img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .pack__body { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); flex: 1; }
+  .pack__title { display: flex; align-items: center; gap: var(--space-2); font-size: var(--fs-lg); }
+  .pack__title :global(.icon) { color: var(--c-red); }
+  .pack__for { color: var(--c-ink-soft); }
+  .pack__items { display: grid; gap: var(--space-2); margin-bottom: var(--space-3); }
+  .pack__items li { display: flex; gap: var(--space-2); align-items: flex-start; font-weight: 540; }
+  .pack__items :global(.icon) { color: var(--c-red); margin-top: 0.2rem; }
+  .pack :global(.btn) { align-self: flex-start; margin-top: auto; }
+  @media (min-width: 48rem) { .packs { grid-template-columns: 1fr 1fr; } }
+</style>

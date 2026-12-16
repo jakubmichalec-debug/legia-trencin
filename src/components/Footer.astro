@@ -1,0 +1,67 @@
+---
+import Logo from './Logo.astro';
+import { company, addressLine } from '../data/company';
+import { services } from '../data/services';
+import { gaId } from '../data/analytics';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <Logo tone="light" class="footer__logo" />
+      <p>IT pre firmy, prevádzky a samosprávu v Trenčíne od roku {company.foundedYear}.</p>
+    </div>
+
+    <div>
+      <h2 class="footer__title">Kontakt</h2>
+      <address>
+        {company.name}<br />{addressLine}<br />
+        <a href={company.phoneHref}>{company.phoneDisplay}</a><br />
+        <a href={`mailto:${company.email}`}>{company.email}</a><br />
+        {company.hours.label}
+      </address>
+    </div>
+
+    <nav aria-label="Služby">
+      <h2 class="footer__title">Služby</h2>
+      <ul>
+        {services.map((s) => <li><a href={`/${s.slug}`}>{s.title}</a></li>)}
+        <li><a href="/prenajom">Prenájom techniky</a></li>
+        <li><a href="/dalsie-sluzby">Ďalšie služby</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Dokumenty">
+      <h2 class="footer__title">Dokumenty</h2>
+      <ul>
+        <li><a href="/docs/cennik.pdf">Cenník služieb (PDF)</a></li>
+        <li><a href="/docs/vop-legia.pdf">Všeobecné obchodné podmienky (PDF)</a></li>
+        <li><a href="/ochrana-osobnych-udajov">Ochrana osobných údajov</a></li>
+        {gaId && <li><button type="button" class="footer__link-btn" data-cookie-settings>Nastavenia cookies</button></li>}
+        <li><a href="/o-nas">O nás</a></li>
+        <li><a href={company.facebook} rel="noopener">Facebook</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container footer__base">
+    <p>© {year} {company.name} · IČO {company.ico} · DIČ {company.dic}</p>
+  </div>
+</footer>
+
+<style>
+  .footer { background: var(--c-ink-deep); color: var(--c-on-dark-soft); font-size: var(--fs-sm); padding-top: var(--space-8); }
+  .footer a { color: var(--c-on-dark); text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+  .footer__link-btn { padding: 0; border: 0; background: none; font: inherit; color: var(--c-on-dark); cursor: pointer; }
+  .footer__link-btn:hover { text-decoration: underline; }
+  .footer__grid { display: grid; gap: var(--space-7); grid-template-columns: 1fr; }
+  .footer__logo { height: 2.75rem; margin-bottom: var(--space-4); }
+  .footer__brand p { max-width: 22rem; }
+  .footer__title { font-size: var(--fs-sm); font-stretch: var(--semi-wide); color: var(--c-on-dark); margin-bottom: var(--space-3); letter-spacing: 0; }
+  .footer address { font-style: normal; line-height: 1.9; }
+  .footer li { padding-block: 0.2rem; }
+  .footer__base { margin-top: var(--space-8); padding-block: var(--space-5); border-top: 1px solid rgb(255 255 255 / 0.1); font-size: var(--fs-xs); }
+  @media (min-width: 48rem) { .footer__grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 64rem) { .footer__grid { grid-template-columns: 1.3fr 1fr 1.2fr 1fr; } }
+</style>

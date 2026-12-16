@@ -1,0 +1,53 @@
+---
+import Icon from '../Icon.astro';
+import { pageLinks } from '../../data/services';
+
+interface Props {
+  slugs: readonly string[];
+  title?: string;
+}
+const { slugs, title = 'Mohlo by vás zaujímať' } = Astro.props;
+const links = slugs.map((slug) => {
+  const link = pageLinks.find((p) => p.slug === slug);
+  if (!link) throw new Error(`Unknown related page "${slug}". Use a slug from src/data/services.ts.`);
+  return link;
+});
+---
+<section class="section related" aria-labelledby="related-title">
+  <div class="container">
+    <h2 id="related-title" class="related__title">{title}</h2>
+    <ul class="related__list">
+      {links.map((l, i) => (
+        <li data-reveal style={`--reveal-i:${i}`}>
+          <a class="rcard" href={`/${l.slug}`}>
+            <span class="rcard__icon"><Icon name={l.icon} size={22} /></span>
+            <span class="rcard__title">{l.title}</span>
+            <span class="rcard__summary">{l.summary}</span>
+            <Icon name="arrow-right" size={18} class="rcard__go" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .related { padding-block: var(--space-8); }
+  .related__title { font-size: var(--fs-xl); margin-bottom: var(--space-6); }
+  .related__list { display: grid; gap: var(--space-4); }
+  .rcard {
+    position: relative; display: grid; gap: var(--space-2); height: 100%;
+    padding: var(--space-5) var(--space-5) var(--space-6); border: 1px solid var(--c-rule); border-radius: var(--r-md);
+    text-decoration: none; background: var(--c-paper);
+    transition: border-color var(--t-fast) ease, transform var(--t-base) var(--ease-out);
+  }
+  .rcard__icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: var(--r-sm); background: var(--c-steel); color: var(--c-ink); transition: background-color var(--t-fast) ease, color var(--t-fast) ease; }
+  .rcard__title { margin-top: var(--space-2); font-weight: 700; font-stretch: var(--semi-wide); }
+  .rcard__summary { color: var(--c-ink-soft); font-size: var(--fs-sm); line-height: 1.5; }
+  .rcard :global(.rcard__go) { position: absolute; top: var(--space-5); right: var(--space-5); color: var(--c-cable); transition: transform var(--t-fast) var(--ease-out), color var(--t-fast) ease; }
+  .rcard:hover { border-color: var(--c-ink); }
+  .rcard:hover .rcard__icon { background: var(--c-red); color: #fff; }
+  .rcard:hover :global(.rcard__go) { color: var(--c-red); transform: translateX(3px); }
+  @media (prefers-reduced-motion: no-preference) { .rcard:hover { transform: translateY(-3px); } }
+  @media (min-width: 48rem) { .related__list { grid-template-columns: repeat(3, 1fr); } }
+</style>

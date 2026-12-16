@@ -1,0 +1,80 @@
+---
+/**
+ * One topic of a service page: heading and text on the left, the checklist of
+ * what we do and supply on the right, brands underneath. Widgets slot in below.
+ */
+import Icon from '../Icon.astro';
+import type { Topic } from '../../data/pages';
+
+interface Props {
+  topic: Topic;
+  /** Alternates the background so neighbouring topics are easy to tell apart. */
+  tinted?: boolean;
+}
+const { topic, tinted = false } = Astro.props;
+const headingId = `${topic.id}-title`;
+---
+<section class:list={['topic', { 'topic--tinted': tinted }]} id={topic.id} aria-labelledby={headingId} data-topic>
+  <div class="container">
+    <div class:list={['topic__grid', { 'topic__grid--single': !topic.items }]}>
+      <div class="topic__copy">
+        <h2 id={headingId} class="topic__title">{topic.title}</h2>
+        {topic.text.map((p) => <p>{p}</p>)}
+        {topic.brands && (
+          <div class="brands">
+            <p class="brands__label">Spolupracujeme napríklad so značkami</p>
+            <ul class="brands__list">
+              {topic.brands.map((b, i) => <li data-reveal style={`--reveal-i:${i}`}>{b}</li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+
+      {topic.items && (
+        <div class="topic__card">
+          <p class="topic__card-title">Čo pre vás urobíme</p>
+          <ul class="checks">
+            {topic.items.map((item, i) => (
+              <li data-reveal style={`--reveal-i:${i}`}><Icon name="check" size={18} /><span>{item}</span></li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .topic { padding-block: var(--space-8); scroll-margin-top: 7.5rem; }
+  .topic--tinted { background: var(--c-steel); }
+  .topic__grid { display: grid; gap: var(--space-6); }
+  .topic__title { font-size: var(--fs-xl); max-width: 22ch; margin-bottom: var(--space-5); }
+  .topic__copy p { max-width: 36rem; color: var(--c-ink-soft); font-size: var(--fs-md); line-height: 1.55; }
+  .topic__copy p + p { margin-top: var(--space-4); }
+
+  .topic__card {
+    align-self: start; padding: var(--space-6); border-radius: var(--r-lg);
+    background: var(--c-paper); border: 1px solid var(--c-rule);
+  }
+  .topic--tinted .topic__card { border-color: transparent; }
+  .topic__card-title { font-weight: 700; font-stretch: var(--semi-wide); margin-bottom: var(--space-4); }
+  .checks { display: grid; gap: var(--space-3); }
+  .checks li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-3); align-items: start; line-height: 1.45; }
+  .checks span::first-letter { text-transform: uppercase; }
+  .checks :global(.icon) { margin-top: 0.15rem; color: var(--c-red); }
+
+  .brands { margin-top: var(--space-6); }
+  .brands__label { font-size: var(--fs-sm); color: var(--c-ink-soft); margin-bottom: var(--space-3); }
+  .brands__list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .brands__list li {
+    padding: 0.35rem 0.8rem; border: 1px solid var(--c-rule); border-radius: 999px;
+    font-size: var(--fs-sm); font-weight: 650; font-stretch: var(--semi-wide); background: var(--c-paper);
+  }
+
+  @media (min-width: 64rem) {
+    .topic { padding-block: var(--space-9); }
+    .topic__grid { grid-template-columns: 1fr 1fr; gap: var(--space-8); }
+    .topic__grid--single { grid-template-columns: minmax(0, 46rem); }
+  }
+</style>

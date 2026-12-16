@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBar from '../components/MobileBar.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+import fontLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import fontLatinExt from '@fontsource-variable/archivo/files/archivo-latin-ext-wdth-normal.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+  onHome?: boolean;
+  /** The page has its own contact section (#kontakt), so header buttons scroll to it. */
+  contactOnPage?: boolean;
+}
+const { title, description, onHome = false, contactOnPage = false } = Astro.props;
+---
+<!doctype html>
+<html lang="sk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#25282a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontLatinExt} as="font" type="font/woff2" crossorigin />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    <Seo title={title} description={description} />
+  </head>
+  <body>
+    <a class="skip-link" href="#obsah">Preskočiť na obsah</a>
+    <Header onHome={onHome} contactOnPage={contactOnPage} />
+    <main id="obsah">
+      <slot />
+    </main>
+    <Footer />
+    <MobileBar contactOnPage={onHome || contactOnPage} />
+    <CookieConsent />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

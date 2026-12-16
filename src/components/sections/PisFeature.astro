@@ -1,0 +1,97 @@
+---
+import Button from '../Button.astro';
+import { pisModules } from '../../data/pis';
+---
+<section class="pis section section--dark" id="pis" aria-labelledby="pis-title">
+  <div class="container pis__grid">
+    <div class="pis__copy">
+      <h2 id="pis-title">PIS – náš vlastný informačný systém pre&nbsp;celú firmu</h2>
+      <p class="pis__lead">
+        Komplexný ekonomický softvér pre firmy všetkých veľkostí. Je modulárny, má otvorenú architektúru
+        a spracúva agendu podľa platných legislatívnych pravidiel.
+      </p>
+      <p class="pis__lead">
+        Keďže ho vyvíjame my, prispôsobíme ho potrebám vašej firmy a o podporu sa postaráme sami, bez prostredníkov.
+      </p>
+      <div class="pis__actions">
+        <Button href="#kontakt" service="pis">Požiadať o ukážku</Button>
+        <Button href="/informacny-system-pis" variant="on-dark">Viac o systéme PIS</Button>
+      </div>
+    </div>
+
+    <div class="board" data-draw>
+      <div class="board__hub">
+        <span class="board__hub-name">PIS</span>
+        <svg class="board__signal" viewBox="0 0 120 24" aria-hidden="true">
+          <path d="M0 12 H38 L44 4 L50 20 L56 6 L61 16 L66 10 L70 12 H120" pathLength="1" />
+        </svg>
+        <span class="board__hub-note">jeden systém, šesť modulov</span>
+      </div>
+      <ul class="board__bus">
+        {pisModules.map((m, i) => (
+          <li class="board__module" style={`--i:${i}`}>
+            <span class="board__name">{m.name}</span>
+            <span class="board__detail">{m.detail}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pis__grid { display: grid; gap: var(--space-8); align-items: start; }
+  .pis__copy h2 { max-width: 16ch; }
+  .pis__lead { margin-top: var(--space-5); max-width: 34rem; color: var(--c-on-dark-soft); font-size: var(--fs-md); line-height: 1.55; }
+  .pis__lead:first-of-type { color: var(--c-on-dark); }
+  .pis__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+
+  .board { --line: rgb(255 255 255 / 0.22); position: relative; }
+  .board__hub { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; padding-bottom: var(--space-4); }
+  .board__hub-name {
+    display: inline-grid; place-items: center; min-width: 4.5rem; height: 3rem; padding-inline: var(--space-3);
+    background: var(--c-red); color: #fff; border-radius: var(--r-sm);
+    font-weight: 800; font-stretch: 125%; font-size: var(--fs-lg); letter-spacing: 0.02em;
+  }
+  .board__signal { width: 7.5rem; height: 1.5rem; }
+  .board__signal path { fill: none; stroke: #ec1c24; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }
+  .board__hub-note { color: var(--c-on-dark-soft); font-size: var(--fs-sm); }
+
+  .board__bus { position: relative; margin-left: 2.2rem; padding-left: var(--space-6); }
+  .board__bus::before {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 1.6rem; width: 2px;
+    background: var(--c-red); transform-origin: top;
+  }
+  .board__module { position: relative; display: grid; gap: 0.15rem; padding: var(--space-4) 0; border-bottom: 1px solid var(--line); }
+  .board__module:last-child { border-bottom: 0; }
+  .board__module::before {
+    content: ''; position: absolute; left: calc(-1 * var(--space-6)); top: 1.55rem;
+    width: calc(var(--space-6) - 0.6rem); height: 2px; background: var(--c-red); transform-origin: left;
+  }
+  .board__module::after {
+    content: ''; position: absolute; left: calc(-1 * var(--space-6) - 4px); top: calc(1.55rem - 4px);
+    width: 10px; height: 10px; border-radius: 50%; background: var(--c-on-dark); box-shadow: 0 0 0 4px var(--c-ink);
+  }
+  .board__name { font-weight: 740; font-stretch: var(--wide); font-size: var(--fs-md); color: #fff; }
+  .board__detail { color: var(--c-on-dark-soft); font-size: var(--fs-sm); line-height: 1.45; }
+
+  @media (min-width: 64rem) {
+    .pis__grid { grid-template-columns: 0.95fr 1.05fr; }
+    .pis__copy { position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+  }
+
+  /* The signature moment: the signal draws, the bus extends, modules connect one by one. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .board__signal path { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 900ms var(--ease-out); }
+    :global(.js) .board__bus::before { transform: scaleY(0); transition: transform 1100ms var(--ease-out) 350ms; }
+    :global(.js) .board__module::before { transform: scaleX(0); transition: transform 360ms var(--ease-out) calc(500ms + var(--i) * 140ms); }
+    :global(.js) .board__module::after { transform: scale(0); transition: transform 300ms var(--ease-out) calc(620ms + var(--i) * 140ms); }
+    :global(.js) .board__module > * { opacity: 0; transform: translateX(-8px); transition: opacity 400ms ease calc(620ms + var(--i) * 140ms), transform 400ms var(--ease-out) calc(620ms + var(--i) * 140ms); }
+
+    .board:global(.is-visible) .board__signal path { stroke-dashoffset: 0; }
+    .board:global(.is-visible) .board__bus::before { transform: none; }
+    .board:global(.is-visible) .board__module::before,
+    .board:global(.is-visible) .board__module::after { transform: none; }
+    .board:global(.is-visible) .board__module > * { opacity: 1; transform: none; }
+  }
+</style>

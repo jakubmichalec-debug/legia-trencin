@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/page/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import Contact from '../components/sections/Contact.astro';
+import { company, addressLine } from '../data/company';
+
+const quick = [
+  { icon: 'phone', label: 'Zavolajte', value: company.phoneDisplay, href: company.phoneHref, note: company.hours.label },
+  { icon: 'mail', label: 'Napíšte e-mail', value: company.email, href: `mailto:${company.email}`, note: 'Odpovieme v pracovnom čase' },
+  { icon: 'navigation', label: 'Príďte osobne', value: addressLine, href: company.mapsDirections, note: 'Naplánovať trasu v Google Maps' },
+];
+---
+<Base
+  title="Kontakt | LEGIA a.s. Trenčín"
+  description={`${company.name}, ${addressLine}. Telefón ${company.phoneDisplay}, e-mail ${company.email}, ${company.hours.label}.`}
+  contactOnPage
+>
+  <PageHero
+    title="Kontakt"
+    lead="Zavolajte, napíšte alebo sa zastavte. Ponuku pripravíme nezáväzne."
+    crumbs={[{ label: 'Kontakt' }]}
+    compact
+  />
+
+  <section class="quick-wrap" aria-label="Rýchly kontakt">
+    <div class="container">
+      <ul class="quick">
+        {quick.map((q, i) => (
+          <li data-reveal style={`--reveal-i:${i}`}>
+            <a class="qcard" href={q.href} rel={q.icon === 'navigation' ? 'noopener' : undefined}>
+              <span class="qcard__icon"><Icon name={q.icon} size={22} /></span>
+              <span class="qcard__label">{q.label}</span>
+              <span class="qcard__value">{q.value}</span>
+              <span class="qcard__note">{q.note}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Contact />
+
+  <section class="section billing" aria-labelledby="udaje-title">
+    <div class="container billing__grid">
+      <h2 id="udaje-title" class="billing__title">Fakturačné údaje</h2>
+      <dl class="billing__list">
+        <div><dt>Obchodné meno</dt><dd>{company.name}</dd></div>
+        <div><dt>Sídlo</dt><dd>{addressLine}</dd></div>
+        <div><dt>IČO</dt><dd>{company.ico}</dd></div>
+        <div><dt>DIČ</dt><dd>{company.dic}</dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .quick-wrap { margin-top: calc(var(--space-6) * -1); padding-bottom: var(--space-8); position: relative; }
+  .quick { display: grid; gap: var(--space-4); }
+  .qcard {
+    display: grid; gap: var(--space-1); height: 100%; padding: var(--space-5) var(--space-6) var(--space-6);
+    background: var(--c-paper); border: 1px solid var(--c-rule); border-radius: var(--r-lg); text-decoration: none;
+    box-shadow: 0 14px 30px -26px rgb(37 40 42 / 0.6);
+    transition: border-color var(--t-fast) ease, transform var(--t-base) var(--ease-out);
+  }
+  .qcard__icon {
+    display: grid; place-items: center; width: 3rem; height: 3rem; margin-bottom: var(--space-3);
+    border-radius: 50%; background: var(--c-red); color: #fff;
+  }
+  .qcard__label { font-size: var(--fs-sm); color: var(--c-ink-soft); }
+  .qcard__value { font-size: var(--fs-md); font-weight: 700; font-stretch: var(--semi-wide); overflow-wrap: anywhere; }
+  .qcard__note { margin-top: var(--space-2); font-size: var(--fs-sm); color: var(--c-ink-soft); }
+  .qcard:hover { border-color: var(--c-ink); }
+  @media (prefers-reduced-motion: no-preference) { .qcard:hover { transform: translateY(-3px); } }
+  @media (min-width: 48rem) { .quick { grid-template-columns: repeat(3, 1fr); } }
+
+  .billing__grid { display: grid; gap: var(--space-5); }
+  .billing__title { font-size: var(--fs-xl); }
+  .billing__list { display: grid; margin: 0; max-width: 40rem; border-top: 1px solid var(--c-rule); }
+  .billing__list div { display: grid; grid-template-columns: 10rem 1fr; gap: var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--c-rule); }
+  .billing__list dt { color: var(--c-ink-soft); }
+  .billing__list dd { margin: 0; font-weight: 600; }
+  @media (min-width: 64rem) { .billing__grid { grid-template-columns: 0.9fr 1.1fr; gap: var(--space-8); } }
+</style>

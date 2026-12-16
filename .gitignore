@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+playwright-report/
+test-results/
+coverage/
+
+# Local only: editor/app settings and the internal company analysis (not for a public repo)
+.claude/
+legia-analysis.md

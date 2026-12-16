@@ -1,0 +1,214 @@
+---
+import Icon from '../Icon.astro';
+import { AUDIENCES, NEEDS, URGENCIES } from '../../lib/guide';
+import { packages } from '../../data/packages';
+import { company } from '../../data/company';
+
+/** Shown instead of the guide when JavaScript is off. */
+const fallback = [
+  { label: 'Pokazil sa mi počítač alebo tlačiareň', href: '/servis', icon: 'wrench' },
+  { label: 'Otváram novú prevádzku', href: '#kontakt', icon: 'shopping-bag', service: 'balik-prevadzka' },
+  { label: 'Potrebujem pokladnicu eKasa', href: '/ekasa', icon: 'receipt' },
+  { label: 'Hľadám informačný systém', href: '#pis', icon: 'layout-grid' },
+];
+const STEPS = 3;
+---
+<section class="section guide" id="sprievodca" aria-labelledby="guide-title">
+  <div class="container guide__grid">
+    <div class="guide__intro">
+      <h2 id="guide-title">Čo potrebujete vyriešiť?</h2>
+      <p class="guide__lead">Odpovedzte na tri otázky a odporučíme vám, čím začať. Výsledok môžete rovno poslať ako dopyt.</p>
+    </div>
+
+    <ul class="guide__fallback">
+      {fallback.map((p) => (
+        <li>
+          <a class="guide__fallback-link" href={p.href} data-service={p.service}>
+            <Icon name={p.icon} size={22} /><span>{p.label}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="guide__app" data-guide data-step="1">
+      <div class="guide__progress">
+        <p class="guide__count" data-guide-count aria-live="polite">Krok 1 z {STEPS}</p>
+        <div class="guide__bar" aria-hidden="true"><span data-guide-bar></span></div>
+      </div>
+
+      <form class="guide__form" data-guide-form novalidate>
+        <fieldset class="guide__step" data-guide-step="1">
+          <legend class="guide__q" tabindex="-1">Kto ste?</legend>
+          <div class="guide__choices">
+            {AUDIENCES.map((a) => (
+              <label class="chip"><input type="radio" name="audience" value={a.key} /><span>{a.label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="guide__step" data-guide-step="2" hidden>
+          <legend class="guide__q" tabindex="-1">Čo riešite? <span class="guide__hint">Môžete vybrať viac.</span></legend>
+          <div class="guide__choices">
+            {NEEDS.map((n) => (
+              <label class="chip chip--multi"><input type="checkbox" name="needs" value={n.key} /><span>{n.label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset class="guide__step" data-guide-step="3" hidden>
+          <legend class="guide__q" tabindex="-1">Ako rýchlo to potrebujete?</legend>
+          <div class="guide__choices">
+            {URGENCIES.map((u) => (
+              <label class="chip"><input type="radio" name="urgency" value={u.key} /><span>{u.label}</span></label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div class="guide__result" data-guide-result hidden>
+          <h3 class="guide__q" tabindex="-1" data-guide-result-title>Odporúčame</h3>
+          {packages.map((p) => (
+            <div class="guide__pack" data-guide-pack={p.key} hidden>
+              <p class="guide__pack-name">Balík {p.title.toLowerCase()}</p>
+              <p class="guide__pack-text">{p.forWhom}</p>
+            </div>
+          ))}
+          <ul class="guide__services" data-guide-services></ul>
+          <div class="guide__result-actions">
+            <a class="btn-g btn-g--primary" href="#kontakt" data-guide-send>Poslať dopyt</a>
+            <a class="btn-g btn-g--primary" href={company.phoneHref} data-guide-call hidden>
+              <Icon name="phone" size={18} />Zavolať hneď
+            </a>
+            <a class="btn-g btn-g--ghost" href="#kontakt" data-guide-send-alt hidden>Radšej napísať</a>
+          </div>
+        </div>
+
+        <div class="guide__nav">
+          <button type="button" class="guide__back" data-guide-back hidden>
+            <Icon name="arrow-left" size={18} />Späť
+          </button>
+          <button type="button" class="btn-g btn-g--dark" data-guide-next disabled>Pokračovať</button>
+          <button type="button" class="guide__back" data-guide-restart hidden>
+            <Icon name="rotate-ccw" size={18} />Začať znova
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .guide__grid { display: grid; gap: var(--space-6); align-items: start; }
+  .guide__lead { margin-top: var(--space-4); color: var(--c-ink-soft); max-width: 34ch; font-size: var(--fs-md); }
+
+  /* No-JS fallback: the four quick links */
+  .guide__fallback { display: grid; gap: var(--space-3); }
+  :global(.js) .guide__fallback { display: none; }
+  .guide__fallback-link {
+    display: flex; align-items: center; gap: var(--space-3); padding: var(--space-5);
+    border: 2px solid var(--c-ink); border-radius: var(--r-md);
+    font-weight: 680; font-stretch: var(--semi-wide); line-height: 1.3; text-decoration: none;
+  }
+  .guide__fallback-link :global(.icon) { color: var(--c-red); }
+  .guide__fallback-link:hover { background: var(--c-ink); color: #fff; }
+
+  .guide__app { display: none; }
+  :global(.js) .guide__app {
+    display: block; position: relative; overflow: hidden;
+    padding: clamp(1.25rem, 3vw, 2.25rem);
+    border: 2px solid var(--c-ink); border-radius: var(--r-lg);
+    background: var(--c-paper);
+  }
+
+  .guide__progress { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-5); }
+  .guide__count { font-size: var(--fs-sm); font-weight: 650; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .guide__bar { flex: 1; height: 4px; border-radius: 2px; background: var(--c-steel-2); overflow: hidden; }
+  .guide__bar span {
+    display: block; height: 100%; background: var(--c-red);
+    transform-origin: left; transform: scaleX(var(--progress, 0.3333));
+    transition: transform var(--t-slow) var(--ease-out);
+  }
+
+  .guide__step { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .guide__q {
+    padding: 0; margin-bottom: var(--space-5);
+    font-size: var(--fs-lg); font-weight: 760; font-stretch: var(--wide); line-height: 1.2;
+  }
+  .guide__q:focus { outline: none; }
+  .guide__hint { display: block; margin-top: var(--space-2); font-size: var(--fs-sm); font-weight: 450; font-stretch: 100%; color: var(--c-ink-soft); }
+  .guide__choices { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+  .chip { position: relative; cursor: pointer; }
+  .chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .chip span {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    min-height: 3rem; padding: 0.7rem 1.1rem;
+    border: 2px solid var(--c-rule); border-radius: 999px;
+    font-weight: 620; line-height: 1.25;
+    transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease, color var(--t-fast) ease, transform var(--t-fast) var(--ease-out);
+  }
+  .chip span::before {
+    content: ''; width: 0; height: 0.95rem; flex: none;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E") center / contain no-repeat;
+    transition: width var(--t-fast) var(--ease-out);
+  }
+  .chip:hover span { border-color: var(--c-ink); }
+  .chip input:checked + span { background: var(--c-ink); border-color: var(--c-ink); color: #fff; }
+  .chip input:checked + span::before { width: 0.95rem; }
+  .chip input:focus-visible + span { outline: 3px solid var(--c-blue); outline-offset: 2px; }
+  .chip:active span { transform: scale(0.97); }
+
+  .guide__nav { display: flex; align-items: center; gap: var(--space-4); margin-top: var(--space-6); }
+  .guide__nav [data-guide-next] { margin-left: auto; }
+  .guide__back {
+    display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.6rem 0.2rem;
+    background: none; border: 0; font: inherit; font-weight: 620; color: var(--c-ink-soft); cursor: pointer;
+  }
+  .guide__back:hover { color: var(--c-ink); }
+  .guide__back[hidden], .guide__nav [hidden] { display: none; }
+
+  .btn-g {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 3rem; padding: 0.7rem 1.35rem; border: 2px solid transparent; border-radius: var(--r-sm);
+    font: inherit; font-weight: 650; font-stretch: var(--semi-wide); text-decoration: none; cursor: pointer;
+    transition: background-color var(--t-fast) ease, opacity var(--t-fast) ease;
+  }
+  .btn-g[hidden] { display: none; }
+  .btn-g--dark { background: var(--c-ink); color: #fff; }
+  .btn-g--dark:hover { background: var(--c-ink-deep); }
+  .btn-g--dark:disabled { opacity: 0.35; cursor: not-allowed; }
+  .btn-g--primary { background: var(--c-red); color: #fff; }
+  .btn-g--primary:hover { background: var(--c-red-press); }
+  .btn-g--ghost { border-color: var(--c-ink); color: var(--c-ink); }
+  .btn-g--ghost:hover { background: var(--c-ink); color: #fff; }
+
+  .guide__pack { padding: var(--space-4) var(--space-5); border-left: 4px solid var(--c-red); background: var(--c-steel); border-radius: 0 var(--r-sm) var(--r-sm) 0; }
+  .guide__pack-name { font-size: var(--fs-md); font-weight: 760; font-stretch: var(--wide); }
+  .guide__pack-text { margin-top: var(--space-1); color: var(--c-ink-soft); font-size: var(--fs-sm); }
+  .guide__services { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin-top: var(--space-4); }
+  .guide__services :global(a) { font-weight: 620; color: var(--c-ink); text-decoration-color: var(--c-red); text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+  .guide__services :global(a:hover) { color: var(--c-red-press); }
+  .guide__result-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-6); }
+
+  /* Step change: slide in the direction of travel */
+  @media (prefers-reduced-motion: no-preference) {
+    .guide__step:global(.is-entering), .guide__result:global(.is-entering) { animation: step-in var(--t-slow) var(--ease-out); }
+    [data-guide][data-dir='back'] .guide__step:global(.is-entering) { animation-name: step-back; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .guide__bar span, .chip span, .chip span::before { transition: none; }
+  }
+  @keyframes step-in { from { opacity: 0; transform: translateX(2.5rem); } }
+  @keyframes step-back { from { opacity: 0; transform: translateX(-2.5rem); } }
+
+  @media (min-width: 48rem) { .guide__fallback { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 64rem) {
+    .guide__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-8); }
+    .guide__intro { position: sticky; top: calc(var(--header-h) + var(--space-6)); }
+  }
+</style>
+
+<script>
+  import { initGuide } from '../../scripts/guide';
+  initGuide();
+</script>

@@ -1,0 +1,66 @@
+---
+import { company } from '../../data/company';
+import { proofItems } from '../../data/proof';
+import { references } from '../../data/references';
+import { yearsSince } from '../../lib/years';
+
+const items = proofItems(yearsSince(company.foundedYear));
+---
+<section class="proof" aria-label="Prečo nám firmy dôverujú">
+  <div class="container">
+    <ul class="proof__facts">
+      {items.map((item) => (
+        <li class="proof__fact">
+          {item.countTo
+            ? <span class="proof__value" data-count-to={item.countTo} data-suffix="+">{item.value}</span>
+            : <span class="proof__value">{item.value}</span>}
+          <span class="proof__label">{item.label}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="proof__clients">
+    <p class="container proof__clients-title">Pracujeme pre</p>
+    <div class="marquee">
+      <ul class="marquee__track">
+        {references.map((name) => <li>{name}</li>)}
+      </ul>
+      <ul class="marquee__track" aria-hidden="true">
+        {references.map((name) => <li>{name}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proof { background: var(--c-steel); padding-block: var(--space-7) var(--space-6); }
+  .proof__facts { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5) var(--space-4); }
+  .proof__fact { display: flex; flex-direction: column; gap: 0.2rem; padding-left: var(--space-4); border-left: 2px solid var(--c-red); }
+  .proof__value { font-size: var(--fs-xl); font-weight: 780; font-stretch: var(--wide); line-height: 1.1; font-variant-numeric: tabular-nums; }
+  .proof__label { font-size: var(--fs-sm); color: var(--c-ink-soft); line-height: 1.35; }
+  @media (min-width: 64rem) { .proof__facts { grid-template-columns: repeat(4, 1fr); } }
+
+  .proof__clients { margin-top: var(--space-7); }
+  .proof__clients-title { font-size: var(--fs-sm); font-weight: 600; color: var(--c-ink-soft); margin-bottom: var(--space-3); }
+  .marquee {
+    display: flex; overflow: hidden; contain: layout paint;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .marquee__track { display: flex; flex: none; gap: var(--space-7); padding-right: var(--space-7); will-change: transform; }
+  .marquee__track li {
+    white-space: nowrap; font-weight: 680; font-stretch: var(--semi-wide);
+    font-size: var(--fs-md); color: var(--c-ink); opacity: 0.72;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee__track { animation: marquee 60s linear infinite; }
+    .marquee:hover .marquee__track, .marquee:focus-within .marquee__track { animation-play-state: paused; }
+  }
+  @keyframes marquee { to { transform: translateX(-100%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { mask-image: none; }
+    .marquee__track { flex-wrap: wrap; flex: 1; gap: var(--space-2) var(--space-5); padding-inline: var(--gutter); }
+    .marquee__track[aria-hidden='true'] { display: none; }
+    .marquee__track li { font-size: var(--fs-base); }
+  }
+</style>

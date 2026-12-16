@@ -1,0 +1,30 @@
+---
+import raw from '../assets/logo-legia.svg?raw';
+
+interface Props {
+  tone?: 'dark' | 'light';
+  class?: string;
+}
+const { tone = 'dark', class: className, ...rest } = Astro.props;
+
+// Inline the original logo without its global <style> block (its .st0/.st1 classes would leak).
+const ink = tone === 'dark' ? '#231F20' : '#FFFFFF';
+const grey = tone === 'dark' ? '#58595B' : '#B9C1C7';
+const svg = raw
+  .replace(/<\?xml[^>]*>|<!--[\s\S]*?-->/g, '')
+  .replace(/<style[\s\S]*?<\/style>/, '')
+  .replace(/\sid="Vrstva_1"/, '')
+  .replace(/\s(x|y)="0px"/g, '')
+  .replace(/style="enable-background:[^"]*"/, '')
+  .replace(/class="st0"/g, `fill="${ink}"`)
+  .replace(/class="st1"/g, 'fill="#EC1C24"')
+  .replace(/class="st2"/g, `fill="${grey}"`)
+  .replace('<svg', '<svg role="img" aria-label="LEGIA a.s." focusable="false"')
+  .trim();
+---
+<span class:list={['logo', className]} {...rest} set:html={svg} />
+
+<style>
+  .logo { display: inline-block; line-height: 0; }
+  .logo :global(svg) { width: auto; height: 100%; }
+</style>

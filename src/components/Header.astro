@@ -1,0 +1,205 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { company } from '../data/company';
+import { services } from '../data/services';
+
+interface Props { onHome?: boolean; contactOnPage?: boolean }
+const { onHome = false, contactOnPage = false } = Astro.props;
+const contactHref = onHome || contactOnPage ? '#kontakt' : '/kontakt';
+const servicesHref = onHome ? '#sluzby' : '/#sluzby';
+const nav = [
+  { href: '/informacny-system-pis', label: 'Informačný systém PIS' },
+  { href: '/prenajom', label: 'Prenájom' },
+  { href: '/o-nas', label: 'O nás' },
+  { href: '/kontakt', label: 'Kontakt' },
+];
+---
+<header class="header" data-header>
+  <div class="container header__inner">
+    <a href="/" class="header__brand" aria-label="LEGIA a.s. – úvod">
+      <Logo class="header__logo" />
+    </a>
+
+    <nav class="header__nav" aria-label="Hlavná navigácia">
+      <ul class="nav">
+        <li><a class="nav__link" href={nav[0].href}>{nav[0].label}</a></li>
+        <li class="nav__group">
+          <a class="nav__link" href={servicesHref}>Služby</a>
+          <ul class="nav__menu">
+            {services.filter((s) => s.key !== 'pis').map((s) => (
+              <li><a href={`/${s.slug}`}>{s.title}</a></li>
+            ))}
+          </ul>
+        </li>
+        {nav.slice(1).map((item) => <li><a class="nav__link" href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="header__actions">
+      <a class="hcall" href={company.phoneHref}>
+        <span class="hcall__icon"><Icon name="phone" size={18} /></span>
+        <span class="hcall__text">
+          <span class="hcall__status" data-open-status>
+            <span class="hcall__dot" aria-hidden="true"></span><span data-open-text>{company.hours.label}</span>
+          </span>
+          <span class="hcall__num">{company.phoneDisplay}</span>
+        </span>
+      </a>
+      <a class="hcta" href={contactHref} data-header-cta>Nezáväzná ponuka</a>
+    </div>
+
+    <a class="hcta hcta--compact" href={contactHref}>Chcem ponuku</a>
+
+    <details class="mnav">
+      <summary class="mnav__toggle"><span class="mnav__bars" aria-hidden="true"></span><span class="visually-hidden">Menu</span></summary>
+      <div class="mnav__panel">
+        <ul>
+          <li><a href={nav[0].href}>{nav[0].label}</a></li>
+          {services.filter((s) => s.key !== 'pis').map((s) => <li><a href={`/${s.slug}`}>{s.title}</a></li>)}
+          {nav.slice(1).map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+        <p class="mnav__hours">{company.hours.label}</p>
+      </div>
+    </details>
+  </div>
+  <span class="header__progress" aria-hidden="true"></span>
+</header>
+
+<style>
+  .header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgb(255 255 255 / 0.92);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid transparent;
+    transition: border-color var(--t-base) ease, box-shadow var(--t-base) ease;
+  }
+  .header.is-scrolled { border-bottom-color: var(--c-rule); box-shadow: 0 6px 24px -18px rgb(37 40 42 / 0.5); }
+  .header__inner {
+    display: flex; align-items: center; gap: var(--space-5);
+    height: var(--header-h);
+    transition: height var(--t-base) var(--ease-out);
+  }
+  .header.is-scrolled .header__inner { height: 4rem; }
+  .header__brand { display: inline-flex; }
+  .header__logo { height: 2.5rem; transition: transform var(--t-base) var(--ease-out); transform-origin: left center; }
+  .header.is-scrolled .header__logo { transform: scale(0.88); }
+
+  .header__nav, .header__actions { display: none; }
+  .nav { display: flex; gap: var(--space-1); }
+  .nav__link {
+    display: inline-block; padding: 0.5rem 0.7rem;
+    font-weight: 560; font-size: var(--fs-sm); text-decoration: none;
+    background: linear-gradient(var(--c-red), var(--c-red)) no-repeat 0.7rem calc(100% - 0.3rem) / 0 2px;
+    transition: background-size var(--t-base) var(--ease-out);
+  }
+  .nav__link:hover, .nav__link:focus-visible { background-size: calc(100% - 1.4rem) 2px; }
+  .nav__group { position: relative; }
+  .nav__menu {
+    position: absolute; top: 100%; left: 0; min-width: 19rem;
+    padding: var(--space-3); background: var(--c-paper);
+    border: 1px solid var(--c-rule); border-radius: var(--r-md);
+    box-shadow: 0 18px 40px -24px rgb(37 40 42 / 0.45);
+    opacity: 0; visibility: hidden; transform: translateY(6px);
+    transition: opacity var(--t-fast) ease, transform var(--t-fast) var(--ease-out), visibility 0s linear var(--t-fast);
+  }
+  .nav__group:hover .nav__menu, .nav__group:focus-within .nav__menu {
+    opacity: 1; visibility: visible; transform: none; transition-delay: 0s;
+  }
+  .nav__menu a { display: block; padding: 0.55rem 0.75rem; border-radius: var(--r-sm); font-size: var(--fs-sm); text-decoration: none; }
+  .nav__menu a:hover, .nav__menu a:focus-visible { background: var(--c-steel); color: var(--c-red-press); }
+
+  .header__actions { align-items: center; gap: var(--space-5); }
+
+  /* Phone with a live "open now" status */
+  .hcall { display: inline-flex; align-items: center; gap: var(--space-3); text-decoration: none; }
+  .hcall__icon {
+    display: grid; place-items: center; width: 2.6rem; height: 2.6rem; flex: none;
+    border: 2px solid var(--c-ink); border-radius: 50%;
+    transition: background-color var(--t-fast) ease, color var(--t-fast) ease;
+  }
+  .hcall:hover .hcall__icon { background: var(--c-ink); color: #fff; }
+  .hcall__text { display: grid; line-height: 1.2; }
+  .hcall__status { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--fs-xs); color: var(--c-ink-soft); white-space: nowrap; }
+  .hcall__dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; background: var(--c-cable); }
+  .hcall__status:global(.is-open) { color: #1d6b3a; font-weight: 600; }
+  .hcall__status:global(.is-open) .hcall__dot { background: #1f9d55; box-shadow: 0 0 0 3px rgb(31 157 85 / 0.18); }
+  .hcall__num { font-weight: 700; font-size: var(--fs-sm); white-space: nowrap; }
+
+  /* The header's call to action */
+  .hcta {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 3rem; padding: 0.8rem 1.6rem;
+    border-radius: var(--r-sm); background: var(--c-red); color: #fff;
+    font-weight: 720; font-stretch: var(--semi-wide); font-size: var(--fs-base); line-height: 1.1;
+    text-decoration: none; white-space: nowrap;
+    box-shadow: 0 10px 24px -12px rgb(230 29 37 / 0.75);
+    transition: background-color var(--t-fast) ease, transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) ease;
+  }
+  .hcta:hover { background: var(--c-red-press); transform: translateY(-1px); box-shadow: 0 14px 28px -12px rgb(230 29 37 / 0.85); }
+  .hcta:active { transform: translateY(0) scale(0.98); }
+  .hcta::after {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(105deg, transparent 35%, rgb(255 255 255 / 0.45) 50%, transparent 65%);
+    transform: translateX(-120%);
+  }
+  .hcta--compact { min-height: 2.6rem; padding: 0.55rem 1rem; font-size: var(--fs-sm); box-shadow: none; margin-left: auto; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* One shine, the first time the visitor scrolls past the top of the page */
+    .header:global(.is-past-hero) .hcta::after { animation: shine 1.1s var(--ease-out) 0.15s 1 both; }
+  }
+  @keyframes shine { to { transform: translateX(120%); } }
+
+  /* Scroll progress: a red line along the header's bottom edge, the logo's signal */
+  .header__progress {
+    position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+    background: var(--c-red); transform-origin: left; transform: scaleX(0);
+  }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .header__progress { animation: progress linear both; animation-timeline: scroll(root block); }
+    }
+  }
+  @keyframes progress { to { transform: scaleX(1); } }
+
+  /* Mobile menu (works without JS via <details>) */
+  .mnav { position: static; }
+  .mnav__toggle { list-style: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; cursor: pointer; border-radius: var(--r-sm); }
+  .mnav__toggle::-webkit-details-marker { display: none; }
+  .mnav__bars, .mnav__bars::before, .mnav__bars::after {
+    display: block; width: 1.35rem; height: 2px; background: var(--c-ink); content: ''; position: relative;
+    transition: transform var(--t-base) var(--ease-out), opacity var(--t-fast) ease;
+  }
+  .mnav__bars::before { position: absolute; top: -7px; }
+  .mnav__bars::after { position: absolute; top: 7px; }
+  .mnav[open] .mnav__bars { background: transparent; }
+  .mnav[open] .mnav__bars::before { transform: translateY(7px) rotate(45deg); }
+  .mnav[open] .mnav__bars::after { transform: translateY(-7px) rotate(-45deg); }
+  .mnav__panel {
+    position: absolute; left: 0; right: 0; top: 100%;
+    max-height: calc(100dvh - var(--header-h)); overflow: auto;
+    padding: var(--space-4) var(--gutter) var(--space-7);
+    background: var(--c-paper); border-bottom: 1px solid var(--c-rule);
+  }
+  .mnav__panel a { display: block; padding: 0.85rem 0; border-bottom: 1px solid var(--c-steel-2); font-weight: 600; text-decoration: none; }
+  .mnav__hours { margin-top: var(--space-5); color: var(--c-ink-soft); font-size: var(--fs-sm); }
+  @media (prefers-reduced-motion: no-preference) {
+    .mnav[open] .mnav__panel { animation: drop var(--t-base) var(--ease-out); }
+  }
+  @keyframes drop { from { opacity: 0; transform: translateY(-8px); } }
+
+  .mnav { margin-left: var(--space-2); }
+  @media (min-width: 64rem) {
+    .header__brand { margin-right: auto; }
+    .header__nav { display: block; }
+    .header__actions { display: flex; }
+    .mnav, .hcta--compact { display: none; }
+  }
+  @media (min-width: 64rem) and (max-width: 80rem) { .hcall__text { display: none; } }
+  @media (max-width: 22rem) { .hcta--compact { padding-inline: 0.75rem; } }
+  @media (prefers-reduced-motion: reduce) {
+    .header__inner, .header__logo, .hcta { transition: none; }
+    .hcta:hover { transform: none; }
+  }
+</style>

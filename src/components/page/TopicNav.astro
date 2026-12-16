@@ -1,0 +1,58 @@
+---
+/**
+ * Sticky "jump to" bar under the page hero. The link of the section in view is
+ * highlighted (src/scripts/page.ts). Without JS it is a plain list of anchors.
+ */
+interface Props {
+  topics: readonly { id: string; title: string }[];
+}
+const { topics } = Astro.props;
+---
+<nav class="tnav" aria-label="Na tejto stránke" data-topic-nav>
+  <div class="container tnav__inner">
+    <ul class="tnav__list">
+      {topics.map((t) => (
+        <li><a class="tnav__link" href={`#${t.id}`} data-topic-link={t.id}>{t.title}</a></li>
+      ))}
+    </ul>
+    <span class="tnav__bar" aria-hidden="true" data-topic-bar></span>
+  </div>
+</nav>
+
+<script>
+  import '../../scripts/topic-nav';
+</script>
+
+<style>
+  .tnav {
+    position: sticky; top: 4rem; z-index: 40;
+    background: rgb(255 255 255 / 0.94); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--c-rule);
+  }
+  .tnav__inner { position: relative; }
+  .tnav__list {
+    display: flex; gap: var(--space-1); overflow-x: auto; scrollbar-width: none;
+    scroll-snap-type: x proximity; margin-inline: calc(var(--space-3) * -1);
+  }
+  .tnav__list::-webkit-scrollbar { display: none; }
+  .tnav__link {
+    display: block; padding: var(--space-4) var(--space-3); white-space: nowrap; scroll-snap-align: start;
+    font-size: var(--fs-sm); font-weight: 600; font-stretch: var(--semi-wide);
+    color: var(--c-ink-soft); text-decoration: none;
+    transition: color var(--t-fast) ease;
+  }
+  .tnav__link:hover, .tnav__link[aria-current='true'] { color: var(--c-ink); }
+  .tnav__link:focus-visible { outline-offset: -3px; }
+
+  /* Red indicator under the active link. Placed by script via --x and --w. */
+  .tnav__bar {
+    position: absolute; left: 0; bottom: -1px; height: 3px; width: 1px;
+    background: var(--c-red); border-radius: 2px 2px 0 0;
+    transform-origin: left; opacity: 0;
+    transform: translateX(var(--x, 0)) scaleX(var(--w, 0));
+  }
+  .tnav.is-ready .tnav__bar { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    .tnav.is-ready .tnav__bar { transition: transform var(--t-base) var(--ease-out), opacity var(--t-fast) ease; }
+  }
+</style>

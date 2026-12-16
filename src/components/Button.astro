@@ -1,0 +1,46 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  variant?: 'primary' | 'secondary' | 'on-dark';
+  /** Pre-selects this service in the contact form (see src/lib/preselect.ts). */
+  service?: string;
+  icon?: string;
+  class?: string;
+}
+const { href, variant = 'primary', service, icon, class: className, ...rest } = Astro.props;
+---
+<a href={href} class:list={['btn', `btn--${variant}`, className]} data-service={service} {...rest}>
+  {icon && <Icon name={icon} size={18} />}
+  <span><slot /></span>
+</a>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 3rem;
+    padding: 0.7rem 1.35rem;
+    border: 2px solid transparent;
+    border-radius: var(--r-sm);
+    font-weight: 650;
+    font-stretch: var(--semi-wide);
+    font-size: var(--fs-base);
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color var(--t-fast) ease, color var(--t-fast) ease,
+      border-color var(--t-fast) ease, transform var(--t-fast) var(--ease-out);
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn--primary { background: var(--c-red); color: #fff; }
+  .btn--primary:hover { background: var(--c-red-press); }
+  .btn--secondary { border-color: var(--c-ink); color: var(--c-ink); background: transparent; }
+  .btn--secondary:hover { background: var(--c-ink); color: var(--c-paper); }
+  .btn--on-dark { border-color: var(--c-on-dark); color: var(--c-on-dark); }
+  .btn--on-dark:hover { background: var(--c-on-dark); color: var(--c-ink); }
+  @media (prefers-reduced-motion: reduce) { .btn:active { transform: none; } }
+</style>

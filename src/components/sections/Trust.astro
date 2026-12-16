@@ -1,0 +1,36 @@
+---
+import { references } from '../../data/references';
+import { technologies } from '../../data/technologies';
+import { ISO_VALID, ISO_CERT_PDF } from '../../data/proof';
+---
+<section class="section" aria-labelledby="referencie-title">
+  <div class="container trust">
+    <div>
+      <h2 id="referencie-title">Dôverujú nám</h2>
+      <ul class="trust__refs">
+        {references.map((name) => <li>{name}</li>)}
+      </ul>
+    </div>
+    <div>
+      <h2 class="trust__sub">Technológie, s ktorými pracujeme</h2>
+      <ul class="trust__tech">
+        {technologies.map((t) => <li>{t}</li>)}
+      </ul>
+      {ISO_VALID && ISO_CERT_PDF && (
+        <p class="trust__iso"><a href={ISO_CERT_PDF}>Certifikát ISO 9001 a 14001 (PDF)</a></p>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .trust { display: grid; gap: var(--space-8); }
+  .trust__refs { margin-top: var(--space-6); columns: 1; column-gap: var(--space-6); }
+  .trust__refs li { break-inside: avoid; padding: 0.6rem 0; border-bottom: 1px solid var(--c-steel-2); font-weight: 560; }
+  .trust__sub { font-size: var(--fs-lg); }
+  .trust__tech { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-5); }
+  .trust__tech li { padding: 0.45rem 0.85rem; border: 1px solid var(--c-rule); border-radius: 999px; font-weight: 620; font-size: var(--fs-sm); }
+  .trust__iso { margin-top: var(--space-5); }
+  @media (min-width: 48rem) { .trust__refs { columns: 2; } }
+  @media (min-width: 64rem) { .trust { grid-template-columns: 1.6fr 1fr; } }
+</style>

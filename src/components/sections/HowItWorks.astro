@@ -1,0 +1,74 @@
+---
+const steps = [
+  { title: 'Ozvite sa nám', text: 'Zavolajte, napíšte alebo sa zastavte na Bratislavskej 9 v Trenčíne.' },
+  { title: 'Posúdime situáciu a pripravíme ponuku', text: 'Pozrieme sa, čo potrebujete, a navrhneme riešenie s cenou vopred.' },
+  { title: 'Zrealizujeme a postaráme sa o servis', text: 'Nainštalujeme, zaškolíme a ostávame k dispozícii aj po odovzdaní.' },
+];
+---
+<section class="section how" aria-labelledby="postup-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="postup-title">Ako to prebieha</h2>
+    </div>
+    <ol class="steps">
+      {steps.map((step, i) => (
+        <li class="step">
+          <span class="step__num" aria-hidden="true">{i + 1}</span>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps { display: grid; gap: var(--space-6); counter-reset: none; position: relative; }
+  .step { position: relative; display: grid; gap: var(--space-3); align-content: start; padding-left: 4.25rem; }
+  .step__num {
+    position: absolute; left: 0; top: 0;
+    display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%;
+    background: var(--c-paper); border: 2px solid var(--c-ink);
+    font-weight: 800; font-stretch: var(--wide); font-size: var(--fs-md); z-index: 1;
+  }
+  .step__num::before {
+    content: ''; position: absolute; inset: -2px; z-index: -1; border-radius: 50%;
+    background: var(--c-red); transform: scale(0);
+  }
+  .step:first-child .step__num { background: var(--c-red); border-color: var(--c-red); color: #fff; }
+  .step p { color: var(--c-ink-soft); }
+
+  @media (min-width: 64rem) {
+    .steps { grid-template-columns: repeat(3, 1fr); gap: var(--space-7); }
+    .step { padding-left: 0; padding-top: 4.5rem; }
+    .steps::before, .steps::after {
+      content: ''; position: absolute; top: 1.45rem; left: 1.5rem; right: calc(33.33% - 1.5rem); height: 2px;
+      background: var(--c-rule);
+    }
+    .steps::after { background: var(--c-red); transform-origin: left; }
+  }
+  /* The connector fills as the list scrolls through the viewport, and each circle turns red as the
+     line reaches it (where supported). On wide screens the circles share the line's timeline and range. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .how { view-timeline: --steps block; }
+      .step:not(:first-child) .step__num { animation: num-on linear both; animation-timeline: view(); animation-range: cover 35% cover 45%; }
+      .step:not(:first-child) .step__num::before { animation: dot-on linear both; animation-timeline: view(); animation-range: cover 35% cover 45%; }
+    }
+    @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+      .steps::after { animation: fill linear both; }
+      .steps::after, .step:not(:first-child) .step__num, .step:not(:first-child) .step__num::before { animation-timeline: --steps; animation-range: entry 60% cover 55%; }
+      .step:nth-child(2) .step__num { animation-name: num-on-half; }
+      .step:nth-child(2) .step__num::before { animation-name: dot-on-half; }
+      .step:nth-child(3) .step__num { animation-name: num-on-end; }
+      .step:nth-child(3) .step__num::before { animation-name: dot-on-end; }
+    }
+  }
+  @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes dot-on { to { transform: scale(1); } }
+  @keyframes num-on { to { color: #fff; border-color: var(--c-red); } }
+  @keyframes dot-on-half { 0%, 46% { transform: scale(0); } 54%, 100% { transform: scale(1); } }
+  @keyframes num-on-half { 0%, 46% { color: var(--c-ink); border-color: var(--c-ink); } 54%, 100% { color: #fff; border-color: var(--c-red); } }
+  @keyframes dot-on-end { 0%, 92% { transform: scale(0); } 100% { transform: scale(1); } }
+  @keyframes num-on-end { 0%, 92% { color: var(--c-ink); border-color: var(--c-ink); } 100% { color: #fff; border-color: var(--c-red); } }
+</style>

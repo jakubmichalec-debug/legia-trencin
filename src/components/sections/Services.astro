@@ -1,0 +1,61 @@
+---
+import Icon from '../Icon.astro';
+import { services, otherServices } from '../../data/services';
+---
+<section class="section section--steel" id="sluzby" aria-labelledby="sluzby-title">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="sluzby-title">Služby</h2>
+      <p>Od jednej opravy notebooku po kompletnú techniku pre celú firmu.</p>
+    </div>
+
+    <ul class="svc">
+      {services.map((s, i) => (
+        <li data-reveal style={`--reveal-i:${i}`}>
+          <a class="svc__row" href={`/${s.slug}`}>
+            <span class="svc__icon"><Icon name={s.icon} size={24} /></span>
+            <span class="svc__text">
+              <span class="svc__title">{s.title}</span>
+              <span class="svc__summary">{s.summary}</span>
+            </span>
+            <Icon name="arrow-right" size={20} class="svc__go" />
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <p class="svc__more"><a href="/dalsie-sluzby"><strong>Ďalšie služby:</strong></a> {otherServices.join(', ')}.</p>
+  </div>
+</section>
+
+<style>
+  .svc { display: grid; border-top: 1px solid var(--c-rule); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .svc li[data-reveal] { transform: translateX(-1.5rem); }
+    :global(.js) .svc li[data-reveal]:global(.is-visible) { transform: none; }
+  }
+  .svc li { border-bottom: 1px solid var(--c-rule); }
+  .svc__row {
+    display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-4);
+    padding: var(--space-5) var(--space-2); text-decoration: none; border-radius: var(--r-sm);
+    transition: background-color var(--t-base) ease;
+  }
+  .svc__icon { display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: var(--r-md); background: var(--c-paper); color: var(--c-ink); transition: background-color var(--t-base) ease, color var(--t-base) ease; }
+  .svc__text { display: grid; gap: 0.2rem; }
+  .svc__title { font-weight: 720; font-stretch: var(--semi-wide); font-size: var(--fs-md); line-height: 1.25; }
+  .svc__summary { color: var(--c-ink-soft); font-size: var(--fs-sm); line-height: 1.45; }
+  .svc :global(.svc__go) { color: var(--c-cable); transition: transform var(--t-base) var(--ease-out), color var(--t-base) ease; }
+  .svc__row:hover, .svc__row:focus-visible { background: var(--c-paper); }
+  .svc__row:hover .svc__icon, .svc__row:focus-visible .svc__icon { background: var(--c-red); color: #fff; }
+  .svc__row:hover :global(.svc__go), .svc__row:focus-visible :global(.svc__go) { color: var(--c-red); transform: translateX(4px); }
+  .svc__more { margin-top: var(--space-6); color: var(--c-ink-soft); max-width: 50rem; }
+  .svc__more strong { color: var(--c-ink); }
+
+  @media (min-width: 64rem) {
+    .svc { grid-template-columns: 1fr 1fr; column-gap: var(--space-7); border-top: 0; }
+    .svc li:nth-child(-n + 2) { border-top: 1px solid var(--c-rule); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .svc__row:hover :global(.svc__go) { transform: none; }
+  }
+</style>

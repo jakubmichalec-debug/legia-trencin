@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../Button.astro';
+import { whyLegia } from '../../data/proof';
+import photo from '../../assets/photos/servis-notebook.jpg';
+---
+<section class="section section--steel" aria-labelledby="preco-title">
+  <div class="container why">
+    <div class="why__frame"><Image src={photo} alt="Otvorený notebook s vnútornými súčiastkami na servisnej podložke" widths={[480, 720, 960]} sizes="(min-width: 64rem) 34rem, 100vw" class="why__img settle" /></div>
+    <div>
+      <h2 id="preco-title">Prečo LEGIA</h2>
+      <ul class="why__list">
+        {whyLegia.map((point) => (
+          <li>
+            <h3>{point.title}</h3>
+            <p>{point.text}</p>
+          </li>
+        ))}
+      </ul>
+      <Button href="#kontakt">Nezáväzná ponuka</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why { display: grid; gap: var(--space-7); align-items: center; }
+  .why__frame { overflow: hidden; border-radius: var(--r-lg); }
+  .why__img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .why__list { display: grid; gap: var(--space-5); margin: var(--space-6) 0 var(--space-6); }
+  .why__list li { padding-left: var(--space-4); border-left: 2px solid var(--c-rule); }
+  .why__list p { margin-top: 0.3rem; color: var(--c-ink-soft); }
+  @media (min-width: 64rem) {
+    .why { grid-template-columns: 0.9fr 1.1fr; gap: var(--space-8); }
+    .why__img { aspect-ratio: 4 / 5; }
+    .why__list { grid-template-columns: 1fr 1fr; gap: var(--space-6) var(--space-5); }
+  }
+</style>

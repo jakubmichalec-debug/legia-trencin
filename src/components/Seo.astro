@@ -1,0 +1,49 @@
+---
+import { getImage } from 'astro:assets';
+import ogSource from '../assets/photos/hero-technik.jpg';
+import { company } from '../data/company';
+
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = await getImage({ src: ogSource, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogUrl = new URL(og.src, Astro.site);
+
+const localBusiness = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': 'https://www.legia.sk/#firma',
+  name: company.name,
+  url: 'https://www.legia.sk/',
+  image: ogUrl.href,
+  telephone: '+421326521285',
+  email: company.email,
+  foundingDate: String(company.foundedYear),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: company.street,
+    postalCode: company.postalCode.replace(' ', ''),
+    addressLocality: company.city,
+    addressCountry: company.country,
+  },
+  openingHours: company.hours.schema,
+  vatID: company.dic,
+  sameAs: [company.facebook],
+};
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{import.meta.env.PUBLIC_NOINDEX === 'true' && <meta name="robots" content="noindex, nofollow" />}
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="sk_SK" />
+<meta property="og:site_name" content="LEGIA a.s." />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogUrl} />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json" set:html={JSON.stringify(localBusiness)} />

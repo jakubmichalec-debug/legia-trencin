@@ -1,0 +1,98 @@
+---
+/** Renders one service page from its content file in src/data/pages/. */
+import Base from '../../layouts/Base.astro';
+import PageHero from './PageHero.astro';
+import TopicNav from './TopicNav.astro';
+import TopicSection from './TopicSection.astro';
+import CashRounding from './CashRounding.astro';
+import MailPlans from './MailPlans.astro';
+import RelatedLinks from './RelatedLinks.astro';
+import Icon from '../Icon.astro';
+import HowItWorks from '../sections/HowItWorks.astro';
+import Contact from '../sections/Contact.astro';
+import type { ServicePage, TopicWidget } from '../../data/pages';
+
+interface Props {
+  page: ServicePage;
+}
+const { page } = Astro.props;
+const showNav = page.topics.length > 2;
+const isWidget = (w: TopicWidget | undefined, name: TopicWidget) => w === name;
+---
+<Base title={`${page.title} | LEGIA a.s. Trenčín`} description={page.description} contactOnPage>
+  <PageHero
+    title={page.title}
+    lead={page.lead}
+    crumbs={[{ label: 'Služby', href: '/#sluzby' }, { label: page.title }]}
+    image={page.image}
+    imageAlt={page.imageAlt}
+    serviceKey={page.formKey}
+    highlights={page.highlights}
+  />
+
+  {showNav && <TopicNav topics={page.topics} />}
+
+  {page.topics.map((topic, i) => (
+    <TopicSection topic={topic} tinted={i % 2 === 1}>
+      {isWidget(topic.widget, 'mail-plans') && <MailPlans />}
+      {isWidget(topic.widget, 'cash-rounding') && <CashRounding />}
+    </TopicSection>
+  ))}
+
+  {page.notice && (
+    <section class="notice-wrap" aria-labelledby="notice-title">
+      <div class="container">
+        <div class="notice">
+          <h2 id="notice-title" class="notice__title"><Icon name="receipt" size={24} />{page.notice.title}</h2>
+          {page.notice.text.map((p) => <p>{p}</p>)}
+          {page.notice.links && (
+            <ul class="notice__links">
+              {page.notice.links.map((l) => (
+                <li><a href={l.href} rel="noopener">{l.label}<Icon name="external-link" size={14} /></a></li>
+              ))}
+            </ul>
+          )}
+          {isWidget(page.notice.widget, 'cash-rounding') && <CashRounding />}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {page.documents && (
+    <section class="docs-wrap" aria-label="Dokumenty">
+      <div class="container">
+        <ul class="docs">
+          {page.documents.map((d) => (
+            <li><a class="doc" href={d.href}><Icon name="file-text" size={22} /><span>{d.label}</span></a></li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <HowItWorks />
+  <RelatedLinks slugs={page.related} />
+  <Contact service={page.formKey} />
+</Base>
+
+<style>
+  .notice-wrap { padding-block: var(--space-8) 0; }
+  .notice { padding: var(--space-6); border-radius: var(--r-lg); background: var(--c-steel); box-shadow: inset 4px 0 0 var(--c-red); }
+  .notice__title { display: flex; align-items: center; gap: var(--space-3); font-size: var(--fs-lg); margin-bottom: var(--space-4); }
+  .notice__title :global(.icon) { color: var(--c-red); flex: none; }
+  .notice p { max-width: 46rem; color: var(--c-ink-soft); }
+  .notice p + p { margin-top: var(--space-3); }
+  .notice__links { margin-top: var(--space-4); }
+  .notice__links a { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--c-blue-text); font-weight: 600; }
+
+  .docs-wrap { padding-top: var(--space-7); }
+  .docs { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .doc {
+    display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--c-rule); border-radius: var(--r-md); text-decoration: none; font-weight: 600;
+    transition: border-color var(--t-fast) ease;
+  }
+  .doc :global(.icon) { color: var(--c-red); }
+  .doc:hover { border-color: var(--c-ink); }
+  @media (min-width: 64rem) { .notice { padding: var(--space-7); } }
+</style>

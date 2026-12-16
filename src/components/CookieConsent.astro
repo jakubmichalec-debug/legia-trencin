@@ -1,0 +1,50 @@
+---
+/**
+ * Cookie bar for Google Analytics. Rendered only when PUBLIC_GA_ID is set.
+ * Hidden until the script finds no stored choice; without JS nothing is tracked.
+ */
+import { gaId } from '../data/analytics';
+---
+{gaId && (
+  <section class="cookies" data-cookies data-ga-id={gaId} aria-labelledby="cookies-title" hidden>
+    <h2 id="cookies-title" class="cookies__title">Môžeme merať návštevnosť?</h2>
+    <p class="cookies__text">
+      S vaším súhlasom použijeme cookies Google Analytics, aby sme videli, ktoré stránky ľudia čítajú, a mohli web
+      zlepšovať. Bez súhlasu sa nič neukladá.
+      <a href="/ochrana-osobnych-udajov#cookies">Viac o cookies</a>
+    </p>
+    <div class="cookies__actions">
+      <button type="button" class="cookies__btn" data-cookies-accept>Súhlasím</button>
+      <button type="button" class="cookies__btn" data-cookies-reject>Nesúhlasím</button>
+    </div>
+  </section>
+)}
+
+<script>
+  import '../scripts/analytics';
+</script>
+
+<style>
+  .cookies {
+    position: fixed; z-index: 70; left: var(--gutter); right: var(--gutter); bottom: calc(4.5rem + var(--space-2));
+    max-width: 27rem; padding: var(--space-5);
+    background: var(--c-ink); color: var(--c-on-dark-soft); border-radius: var(--r-lg);
+    box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.55);
+    opacity: 0; transform: translateY(12px);
+    transition: opacity var(--t-base) ease, transform var(--t-base) var(--ease-out);
+  }
+  .cookies.is-open { opacity: 1; transform: none; }
+  .cookies__title { font-size: var(--fs-md); color: var(--c-on-dark); margin-bottom: var(--space-2); }
+  .cookies__text { font-size: var(--fs-sm); line-height: 1.5; }
+  .cookies__text a { color: var(--c-on-dark); }
+  .cookies__actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); margin-top: var(--space-4); }
+  .cookies__btn {
+    min-height: 2.75rem; padding: 0 var(--space-4); cursor: pointer;
+    font: inherit; font-weight: 700; color: var(--c-ink); background: var(--c-paper);
+    border: 0; border-radius: var(--r-sm);
+  }
+  .cookies__btn:hover { background: var(--c-steel); }
+  .cookies__btn:focus-visible { outline: 3px solid var(--c-blue); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .cookies { transition: none; } }
+  @media (min-width: 64rem) { .cookies { bottom: var(--space-5); right: auto; } }
+</style>

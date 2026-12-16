@@ -1,0 +1,60 @@
+---
+/**
+ * Cash rounding calculator for the eKasa page. Examples work without JS;
+ * the live calculator appears only when the script runs (src/scripts/page.ts).
+ */
+import Icon from '../Icon.astro';
+import { roundCashCents, formatEuro } from '../../lib/cash-rounding';
+
+const examples = [1001, 1003, 1006, 1008].map((cents) => ({ cents, rounded: roundCashCents(cents) }));
+---
+<div class="cash" data-cash>
+  <div class="cash__calc">
+    <label class="cash__label" for="cash-amount"><Icon name="calculator" size={18} />Vyskúšajte: suma nákupu</label>
+    <div class="cash__input">
+      <input id="cash-amount" type="text" inputmode="decimal" autocomplete="off" placeholder="napr. 12,37" data-cash-input aria-describedby="cash-result" />
+      <span aria-hidden="true">€</span>
+    </div>
+    <p class="cash__result" id="cash-result" aria-live="polite" data-cash-result>Zadajte sumu a uvidíte, koľko zaplatí zákazník.</p>
+  </div>
+
+  <table class="cash__table">
+    <caption>Príklady</caption>
+    <thead><tr><th scope="col">Suma nákupu</th><th scope="col">V hotovosti</th><th scope="col">Kartou</th></tr></thead>
+    <tbody>
+      {examples.map((e) => (
+        <tr><td>{formatEuro(e.cents)}</td><td><strong>{formatEuro(e.rounded)}</strong></td><td>{formatEuro(e.cents)}</td></tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<script>
+  import '../../scripts/cash-rounding';
+</script>
+
+<style>
+  .cash { display: grid; gap: var(--space-5); margin-top: var(--space-6); }
+  .cash__calc { display: none; padding: var(--space-5); background: var(--c-paper); border-radius: var(--r-md); border: 1px solid var(--c-rule); }
+  :global(.js) .cash__calc { display: block; }
+  .cash__label { display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 650; }
+  .cash__label :global(.icon) { color: var(--c-red); }
+  .cash__input { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); max-width: 16rem; }
+  .cash__input input {
+    width: 100%; min-height: 3rem; padding: 0.6rem 0.85rem; font: inherit; font-size: var(--fs-md);
+    border: 1.5px solid var(--c-cable); border-radius: var(--r-sm);
+  }
+  .cash__input input:focus-visible { outline: 3px solid var(--c-blue); outline-offset: 1px; border-color: var(--c-ink); }
+  .cash__input span { font-weight: 650; }
+  .cash__result { margin-top: var(--space-3); min-height: 3em; color: var(--c-ink-soft); }
+  .cash__result :global(strong) { color: var(--c-ink); font-size: var(--fs-md); }
+  .cash__result[data-state='error'] { color: var(--c-red-press); }
+
+  .cash__table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+  .cash__table caption { text-align: left; font-weight: 650; margin-bottom: var(--space-2); }
+  .cash__table th, .cash__table td { padding: var(--space-2) var(--space-3); text-align: right; border-bottom: 1px solid var(--c-rule); }
+  .cash__table th:first-child, .cash__table td:first-child { text-align: left; padding-left: 0; }
+  .cash__table th { font-weight: 600; color: var(--c-ink-soft); }
+
+  @media (min-width: 48rem) { .cash { grid-template-columns: 1fr 1fr; align-items: start; } }
+</style>

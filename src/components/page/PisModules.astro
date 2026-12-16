@@ -1,0 +1,96 @@
+---
+/**
+ * PIS module explorer. With JS: a tab list on the left, one module at a time on the
+ * right (src/scripts/tabs.ts). Without JS: every module is listed one after another.
+ */
+import Icon from '../Icon.astro';
+import { pisModulesDetail, featureCount } from '../../data/pis-modules';
+---
+<div class="mods" data-tabs>
+  <div class="mods__tabs" role="tablist" aria-label="Moduly systému PIS" aria-orientation="vertical">
+    {pisModulesDetail.map((m, i) => (
+      <button
+        type="button"
+        class="mods__tab"
+        role="tab"
+        id={`tab-${m.id}`}
+        aria-controls={`modul-${m.id}`}
+        aria-selected={i === 0 ? 'true' : 'false'}
+        tabindex={i === 0 ? 0 : -1}
+        data-tab
+      >
+        <span class="mods__tab-name">{m.name}</span>
+        <span class="mods__tab-count">{featureCount(m)} funkcií</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="mods__panels">
+    {pisModulesDetail.map((m) => (
+      <section class="mods__panel" id={`modul-${m.id}`} data-tab-panel data-labelledby={`tab-${m.id}`}>
+        <h3 class="mods__name">{m.name}</h3>
+        <p class="mods__summary">{m.summary}</p>
+        {m.groups.map((g) => (
+          <div class="mods__group">
+            {g.title && <h4 class="mods__group-title">{g.title}</h4>}
+            <ul class="mods__list">
+              {g.features.map((f) => <li><Icon name="check" size={16} /><span>{f}</span></li>)}
+            </ul>
+          </div>
+        ))}
+      </section>
+    ))}
+  </div>
+</div>
+
+<script>
+  import '../../scripts/tabs';
+</script>
+
+<style>
+  .mods { display: grid; gap: var(--space-6); }
+  .mods__tabs { display: none; }
+  .mods__panel + .mods__panel { margin-top: var(--space-7); padding-top: var(--space-7); border-top: 1px solid var(--c-rule); }
+
+  .mods__name { font-size: var(--fs-xl); font-stretch: var(--wide); }
+  .mods__summary { margin-top: var(--space-3); max-width: 40rem; color: var(--c-ink-soft); font-size: var(--fs-md); line-height: 1.5; }
+  .mods__group { margin-top: var(--space-5); }
+  .mods__group-title { font-size: var(--fs-base); font-stretch: var(--semi-wide); margin-bottom: var(--space-3); }
+  .mods__list { display: grid; gap: var(--space-2) var(--space-6); }
+  .mods__list li { display: grid; grid-template-columns: auto 1fr; gap: var(--space-2); align-items: start; line-height: 1.45; }
+  .mods__list span::first-letter { text-transform: uppercase; }
+  .mods__list :global(.icon) { margin-top: 0.2rem; color: var(--c-red); }
+
+  /* Tabbed mode, only when the script runs. */
+  :global(.js) .mods__tabs { display: flex; gap: var(--space-2); overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); }
+  :global(.js) .mods__panel + .mods__panel { margin-top: 0; padding-top: 0; border-top: 0; }
+  :global(.js) .mods__panel[hidden] { display: none; }
+  .mods__tab {
+    flex: none; display: grid; gap: 0.1rem; text-align: left; cursor: pointer;
+    padding: var(--space-3) var(--space-4); border: 1px solid var(--c-rule); border-radius: var(--r-md);
+    background: var(--c-paper); color: var(--c-ink); font: inherit;
+    transition: border-color var(--t-fast) ease, background-color var(--t-fast) ease, color var(--t-fast) ease;
+  }
+  .mods__tab-name { font-weight: 700; font-stretch: var(--semi-wide); }
+  .mods__tab-count { font-size: var(--fs-xs); color: var(--c-ink-soft); }
+  .mods__tab:hover { border-color: var(--c-ink); }
+  .mods__tab[aria-selected='true'] { background: var(--c-ink); border-color: var(--c-ink); color: var(--c-on-dark); }
+  .mods__tab[aria-selected='true'] .mods__tab-count { color: var(--c-on-dark-soft); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .mods__panel.is-entering { animation: panel-in var(--t-slow) var(--ease-out) both; }
+    :global(.js) .mods__panel.is-entering .mods__list li { animation: panel-in var(--t-slow) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 18ms); }
+  }
+  @keyframes panel-in { from { opacity: 0; transform: translateY(10px); } }
+
+  @media (min-width: 48rem) { .mods__list { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 64rem) {
+    :global(.js) .mods { grid-template-columns: 15rem 1fr; gap: var(--space-8); align-items: start; }
+    :global(.js) .mods__tabs {
+      flex-direction: column; overflow: visible; margin: 0; padding: 0;
+      position: sticky; top: calc(4rem + var(--space-5));
+    }
+    .mods__tab { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+    .mods__panel { min-height: 32rem; }
+  }
+</style>

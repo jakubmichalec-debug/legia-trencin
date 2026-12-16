@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import Button from '../Button.astro';
+import ekasaImg from '../../assets/photos/ekasa-pokladna.jpg';
+import prenajomImg from '../../assets/photos/prenajom-tlaciaren.jpg';
+---
+<section class="section section--steel" aria-label="Aktuálne ponuky">
+  <div class="container spots">
+    <article class="spot" data-reveal>
+      <div class="spot__media"><Image src={ekasaImg} alt="Pokladnica s dotykovou obrazovkou v predajni" widths={[480, 720, 960]} sizes="(min-width: 64rem) 36rem, 100vw" class="spot__img settle" /></div>
+      <div class="spot__body">
+        <h2 class="spot__title">Nový zákon o evidencii tržieb platí od 1.&nbsp;1.&nbsp;2026</h2>
+        <p>Neviete, či je vaša pokladnica v poriadku? Skontrolujeme ju. Sme registrovaná servisná organizácia
+          a pomôžeme s aktualizáciou aj s novou eKasou.</p>
+        <Button href="#kontakt" service="ekasa">Skontrolovať pokladnicu</Button>
+      </div>
+    </article>
+
+    <article class="spot" data-reveal style="--reveal-i:1">
+      <div class="spot__media"><Image src={prenajomImg} alt="Multifunkčná laserová tlačiareň na pracovnom stole" widths={[480, 720, 960]} sizes="(min-width: 64rem) 36rem, 100vw" class="spot__img settle" /></div>
+      <div class="spot__body">
+        <h2 class="spot__title">Tlačiareň alebo server v prenájme</h2>
+        <p>Bez jednorazovej investície. Prenájom na 48 mesiacov, servis a spotrebný materiál sú v cene.
+          Na konci si zariadenie môžete odkúpiť alebo vymeniť za nové.</p>
+        <Button href="#kontakt" service="prenajom">Mám záujem o prenájom</Button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .spots { display: grid; gap: var(--space-6); }
+  .spot { display: grid; background: var(--c-paper); border-radius: var(--r-lg); overflow: hidden; }
+  .spot__media { overflow: hidden; }
+  .spot__img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .spot__body { display: flex; flex-direction: column; gap: var(--space-4); padding: var(--space-6); }
+  .spot__title { font-size: var(--fs-lg); line-height: 1.2; }
+  .spot__body p { color: var(--c-ink-soft); }
+  .spot :global(.btn) { align-self: flex-start; margin-top: var(--space-2); }
+  @media (min-width: 64rem) { .spots { grid-template-columns: 1fr 1fr; } }
+</style>

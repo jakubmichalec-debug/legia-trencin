@@ -1,0 +1,56 @@
+---
+import layoutGrid from 'lucide-static/icons/layout-grid.svg?raw';
+import wrench from 'lucide-static/icons/wrench.svg?raw';
+import receipt from 'lucide-static/icons/receipt.svg?raw';
+import network from 'lucide-static/icons/network.svg?raw';
+import cctv from 'lucide-static/icons/cctv.svg?raw';
+import printer from 'lucide-static/icons/printer.svg?raw';
+import mail from 'lucide-static/icons/mail.svg?raw';
+import phone from 'lucide-static/icons/phone.svg?raw';
+import check from 'lucide-static/icons/check.svg?raw';
+import clock from 'lucide-static/icons/clock.svg?raw';
+import mapPin from 'lucide-static/icons/map-pin.svg?raw';
+import navigation from 'lucide-static/icons/navigation.svg?raw';
+import arrowRight from 'lucide-static/icons/arrow-right.svg?raw';
+import monitorCog from 'lucide-static/icons/monitor-cog.svg?raw';
+import shoppingBag from 'lucide-static/icons/shopping-bag.svg?raw';
+import building2 from 'lucide-static/icons/building-2.svg?raw';
+import arrowLeft from 'lucide-static/icons/arrow-left.svg?raw';
+import rotateCcw from 'lucide-static/icons/rotate-ccw.svg?raw';
+import layers from 'lucide-static/icons/layers.svg?raw';
+import fileText from 'lucide-static/icons/file-text.svg?raw';
+import calculator from 'lucide-static/icons/calculator.svg?raw';
+import externalLink from 'lucide-static/icons/external-link.svg?raw';
+import users from 'lucide-static/icons/users.svg?raw';
+import building from 'lucide-static/icons/building.svg?raw';
+
+const icons = {
+  'layout-grid': layoutGrid, wrench, receipt, network, cctv, printer, mail, phone, check, clock,
+  'map-pin': mapPin, navigation, 'arrow-right': arrowRight, 'monitor-cog': monitorCog,
+  'shopping-bag': shoppingBag, 'building-2': building2, 'arrow-left': arrowLeft, 'rotate-ccw': rotateCcw,
+  layers, 'file-text': fileText, calculator, 'external-link': externalLink, users, building,
+} as const;
+
+export type IconName = keyof typeof icons;
+
+interface Props {
+  name: IconName | string;
+  size?: number;
+  class?: string;
+}
+const { name, size = 22, class: className, ...rest } = Astro.props;
+const source = (icons as Record<string, string>)[name];
+if (!source) throw new Error(`Unknown icon "${name}". Import it in src/components/Icon.astro.`);
+
+const svg = source
+  .replace(/<!--[\s\S]*?-->/g, '')
+  .replace(/\swidth="24"/, ` width="${size}"`)
+  .replace(/\sheight="24"/, ` height="${size}"`)
+  .replace('<svg', '<svg aria-hidden="true" focusable="false"')
+  .trim();
+---
+<span class:list={['icon', className]} {...rest} set:html={svg} />
+
+<style>
+  .icon { display: inline-flex; flex: none; line-height: 0; }
+</style>

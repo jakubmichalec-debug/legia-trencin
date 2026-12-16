@@ -1,0 +1,84 @@
+---
+/**
+ * Legia E-mail plans with a 3-month / yearly switch. The switch is two radio
+ * buttons and CSS (:has), so it works without JavaScript.
+ */
+import Button from '../Button.astro';
+import Icon from '../Icon.astro';
+import { mailPlans, mailPlanNote } from '../../data/pages/mailove-riesenia';
+import { planPrice } from '../../lib/mail-pricing';
+import { formatEuro } from '../../lib/cash-rounding';
+
+const plans = mailPlans.map((p) => ({
+  ...p,
+  quarter: planPrice(p.monthly, 'quarter'),
+  year: planPrice(p.monthly, 'year'),
+}));
+---
+<div class="plans">
+  <fieldset class="plans__switch">
+    <legend class="visually-hidden">Spôsob platby</legend>
+    <label><input type="radio" name="billing" value="quarter" checked /><span>Platba na 3 mesiace</span></label>
+    <label><input type="radio" name="billing" value="year" /><span>Platba na rok <em>2 mesiace zadarmo</em></span></label>
+  </fieldset>
+
+  <ul class="plans__list">
+    {plans.map((p) => (
+      <li class="plan">
+        <h3 class="plan__name">{p.name}</h3>
+        <p class="plan__price plan__price--quarter">
+          <strong>{formatEuro(p.quarter.perMonthCents)}</strong> / mesiac
+          <span>{formatEuro(p.quarter.totalCents)} za 3 mesiace</span>
+        </p>
+        <p class="plan__price plan__price--year">
+          <strong>{formatEuro(p.year.totalCents)}</strong> / rok
+          <span>vychádza {formatEuro(p.year.perMonthCents)} mesačne</span>
+        </p>
+        <ul class="plan__features">
+          {p.features.map((f) => <li><Icon name="check" size={16} />{f}</li>)}
+        </ul>
+        <Button href="#kontakt" service="mail" variant="secondary">Chcem {p.name}</Button>
+      </li>
+    ))}
+  </ul>
+  <p class="plans__note">{mailPlanNote}</p>
+</div>
+
+<style>
+  .plans { margin-top: var(--space-7); }
+  .plans__switch { display: inline-flex; gap: var(--space-1); padding: var(--space-1); margin: 0; border: 0; border-radius: 999px; background: var(--c-steel-2); }
+  .plans__switch label { position: relative; cursor: pointer; }
+  .plans__switch input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .plans__switch span {
+    display: inline-flex; align-items: center; gap: var(--space-2); padding: 0.55rem 1rem; border-radius: 999px;
+    font-size: var(--fs-sm); font-weight: 650; color: var(--c-ink-soft);
+    transition: background-color var(--t-fast) ease, color var(--t-fast) ease, box-shadow var(--t-fast) ease;
+  }
+  .plans__switch em { font-style: normal; font-weight: 600; font-size: var(--fs-xs); color: var(--c-red-press); }
+  .plans__switch input:checked + span { background: var(--c-paper); color: var(--c-ink); box-shadow: 0 2px 8px -4px rgb(37 40 42 / 0.4); }
+  .plans__switch input:focus-visible + span { outline: 3px solid var(--c-blue); outline-offset: 2px; }
+
+  .plans__list { display: grid; gap: var(--space-4); margin-top: var(--space-5); }
+  .plan {
+    display: flex; flex-direction: column; gap: var(--space-4);
+    padding: var(--space-6); background: var(--c-paper); border: 1px solid var(--c-rule); border-radius: var(--r-lg);
+  }
+  .plan:last-child { border: 2px solid var(--c-ink); }
+  .plan__name { font-size: var(--fs-md); font-stretch: var(--wide); }
+  .plan__price { color: var(--c-ink-soft); }
+  .plan__price strong { font-size: var(--fs-xl); font-stretch: var(--wide); color: var(--c-ink); font-variant-numeric: tabular-nums; }
+  .plan__price span { display: block; font-size: var(--fs-sm); }
+  .plan__price--year { display: none; }
+  .plans:has(input[value='year']:checked) .plan__price--quarter { display: none; }
+  .plans:has(input[value='year']:checked) .plan__price--year { display: block; }
+  .plan__features { display: grid; gap: var(--space-2); font-size: var(--fs-sm); margin-bottom: auto; }
+  .plan__features li { display: flex; gap: var(--space-2); align-items: start; }
+  .plan__features :global(.icon) { flex: none; margin-top: 0.2rem; color: var(--c-red); }
+  .plans__note { margin-top: var(--space-4); font-size: var(--fs-sm); color: var(--c-ink-soft); max-width: 46rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .plan__price { animation: price-in var(--t-base) var(--ease-out); }
+  }
+  @keyframes price-in { from { opacity: 0; transform: translateY(6px); } }
+  @media (min-width: 48rem) { .plans__list { grid-template-columns: 1fr 1fr; max-width: 46rem; } }
+</style>

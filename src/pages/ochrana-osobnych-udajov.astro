@@ -1,0 +1,222 @@
+---
+/**
+ * Privacy notice. Sections 2 and 3 are copied word for word from the original
+ * legia.sk page (https://www.legia.sk/sk/zasady-ochrany-osobnich-udaju/, December 2026).
+ * Section 1 is new and still needs the owner's or a lawyer's approval before launch.
+ */
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/page/PageHero.astro';
+import { company } from '../data/company';
+---
+<Base
+  title="Ochrana osobných údajov | LEGIA a.s. Trenčín"
+  description="Zásady ochrany osobných údajov spoločnosti LEGIA a.s., Bratislavská 9, Trenčín."
+>
+  <PageHero
+    title="Zásady ochrany osobných údajov"
+    crumbs={[{ label: 'Ochrana osobných údajov' }]}
+    compact
+  />
+
+  <article class="section legal">
+    <div class="container legal__grid">
+      <nav class="legal__toc" aria-label="Obsah stránky">
+        <p class="legal__toc-title">Obsah</p>
+        <ol>
+          <li><a href="#dopyty">Dopyty z kontaktného formulára</a></li>
+          <li><a href="#uchadzaci">Databáza uchádzačov o zamestnanie</a></li>
+          <li><a href="#prava">Vaše práva</a></li>
+          <li><a href="#cookies">Cookies</a></li>
+          <li><a href="#kontakt-oou">Kontakt</a></li>
+        </ol>
+        <p class="legal__docs">
+          <a href="/docs/vop-legia.pdf">Všeobecné obchodné podmienky (PDF)</a>
+        </p>
+      </nav>
+
+      <div class="legal__body">
+        <p class="legal__lead">
+          <strong>Legia, a.s., Bratislavská 9, 911 05 Trenčín, IČO:34101985</strong>
+          ako prevádzkovateľ informačného systému zverejňuje za účelom dodržiavania spravodlivosti a transparentnosti
+          voči dotknutým osobám toto vyhlásenie o ochrane osobných údajov pod názvom
+          <strong>ZÁSADY OCHRANY OSOBNÝCH ÚDAJOV</strong>
+          v zmysle článku 14 a príslušných recitálov Nariadenia Európskeho parlamentu a Rady (EÚ) 2016/679 o ochrane
+          fyzických osôb pri spracúvaní osobných údajov a o voľnom pohybe takýchto údajov (ďalej len „Nariadenie“)
+          a zákona NR SR č. 18/2018 Z.z. o ochrane osobných údajov a o zmene a doplnení niektorých zákonov (ďalej len
+          „zákon o ochrane osobných údajov“)
+        </p>
+
+        <section class="legal__draft" aria-labelledby="dopyty">
+          <p class="legal__flag">NÁVRH – na schválenie. Pred spustením webu musí text schváliť spoločnosť alebo jej právnik.</p>
+          <h2 id="dopyty">1. Dopyty z kontaktného formulára</h2>
+          <ul>
+            <li><u>Účel:</u> vybavenie vašej požiadavky a príprava ponuky.</li>
+            <li><u>Právny základ:</u> opatrenia pred uzatvorením zmluvy na žiadosť dotknutej osoby, článok 6 ods. 1 písm. b) Nariadenia.</li>
+            <li><u>Kategórie údajov:</u> meno a priezvisko, telefón alebo e-mail, zvolená služba, text správy.</li>
+            <li><u>Doba uchovávania:</u> 2 roky od prijatia dopytu, ak z neho nevznikne zmluvný vzťah.</li>
+            <li><u>Príjemcovia:</u> poskytovateľ služby na odosielanie formulárov ako sprostredkovateľ [doplniť názov po výbere služby].</li>
+            <li><u>Cezhraničný prenos:</u> neuskutočňuje sa [overiť podľa zvoleného poskytovateľa].</li>
+            <li><u>Automatizované rozhodovanie vrátane profilovania:</u> neuskutočňuje sa.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="uchadzaci">
+          <h2 id="uchadzaci">2. Databáza uchádzačov o zamestnanie</h2>
+          <p>
+            <u>Touto cestou Vám dávame na vedomie, že ako prevádzkovateľ spracúvame Vaše osobné údaje za účelom</u>
+            vedenia databázy uchádzačov o zamestnanie. Je to dôvod, pre ktorý sa spracúvajú Vaše osobné údaje v našom
+            informačnom systéme na presne určenom právnom základe, ktorý predstavuje Váš súhlas dotknutej osoby podľa
+            článku 6 ods. 1 písm. a) Nariadenia. Účel je teda konkrétne určený, výslovne uvedený a oprávnený, pričom pri
+            spracúvaní osobných údajov dotknutých osôb dodržiavame zásadu zákonnosti podľa článku 6 a 9 Nariadenia.
+          </p>
+          <p>
+            Ako dotknutá osoba však máte právo kedykoľvek odvolať svoj súhlas. Odvolanie súhlasu pritom nemá vplyv na
+            zákonnosť spracúvania vychádzajúceho zo súhlasu pred jeho odvolaním.
+          </p>
+          <dl class="legal__facts">
+            <div><dt>Kategórie dotknutých osobných údajov:</dt><dd>údaje zo životopisu, motivačného listu</dd></div>
+            <div><dt>Doba uchovávania osobných údajov:</dt><dd>1 rok odo dňa zaradenia do databázy uchádzačov o zamestnanie</dd></div>
+            <div><dt>Zdroj, z akého pochádzajú osobné údaje:</dt><dd>www.profesia.sk, mailová komunikácia</dd></div>
+            <div><dt>Príjemcovia alebo kategórie príjemcov osobných údajov:</dt><dd>neexistujú</dd></div>
+            <div><dt>Cezhraničný prenos osobných údajov:</dt><dd>neuskutočňuje sa</dd></div>
+            <div><dt>Informácia o existencii automatizovaného rozhodovania vrátane profilovania:</dt><dd>neprofiluje sa</dd></div>
+          </dl>
+        </section>
+
+        <section aria-labelledby="prava">
+          <h2 id="prava">3. Vaše práva</h2>
+          <p>
+            <u>Dotknuté osoby, o ktorých sú spracúvané osobné údaje v našich informačných systémoch pre konkrétne
+            vymedzené účely si môžu uplatniť písomne alebo elektronicky nasledovné práva:</u>
+          </p>
+          <ul>
+            <li>
+              <u>Právo na prístup k osobným údajom</u> – ide o právo získať potvrdenie o tom, či sa spracúvajú Vaše
+              osobné údaje, ako aj právo získať prístup k týmto údajom, a to v rozsahu účelov a doby spracúvania,
+              kategórie dotknutých osobných údajov, okruhu príjemcov, o postupe v každom automatickom spracúvaní,
+              prípadne o následkoch takéhoto spracúvania. Ako prevádzkovateľ máme právo použiť všetky primerané opatrenia
+              na overenie totožnosti dotknutej osoby, ktorá žiada prístup k údajom, najmä v súvislosti s online službami
+              a identifikátormi (článok 15, recitál 63, 64 Nariadenia).
+            </li>
+            <li><u>Právo na opravu</u> nesprávnych a doplnenie neúplných osobných údajov (článok 16, recitál 65 Nariadenia).</li>
+            <li>
+              <u>Právo na výmaz</u> – „zabudnutie“ tých osobných údajov, ktoré už nie sú potrebné na účely, na ktoré sa
+              získali a spracúvali, pri odvolaní súhlasu, na základe ktorého sa spracúvanie vykonáva, pri nezákonnom
+              spracúvaní, ak sa osobné údaje získavali v súvislosti s ponukou informačnej spoločnosti (pri deťoch), a to
+              za naplnenia podmienok uvedených v článku 17, recitál 65, 66 Nariadenia.
+            </li>
+            <li>
+              <u>Právo na obmedzenie spracúvania</u> je možné uplatniť, ak ako dotknutá osoba napadnete správnosť
+              osobných údajov a ostatných náležitostí v zmysle článku 18, recitálu 67 Nariadenia, a to formou dočasného
+              presunutia vybraných osobných údajov do iného systému spracúvania, zamedzenia prístupu používateľov
+              k vybraným osobným údajom alebo dočasné odstránenie spracúvania.
+            </li>
+            <li>
+              <u>Právo na presnosť osobných údajov</u> je právo Vami poskytnuté osobné údaje do našich informačných
+              systémov na základe súhlasu alebo plnenia zmluvy preniesť k ďalšiemu prevádzkovateľovi v štruktúrovanom,
+              bežne používanom a strojovo čitateľnom formáte, pokiaľ je to technicky možné aj za naplnenia podmienok
+              článku 20, recitálu 68 Nariadenia v prípade, ak sa spracúvanie vykonáva automatizovanými prostriedkami.
+              Uplatňovaním tohto práva nie je dotknutý článok 17 Nariadenia. Právo na presnosť údajov sa nevzťahuje na
+              spracúvanie nevyhnutné na splnenie úlohy realizovanej vo verejnom záujme alebo pri výkone verejnej moci
+              zverenej nám ako prevádzkovateľovi.
+            </li>
+            <li>
+              Bez toho, aby boli dotknuté akékoľvek iné správne alebo súdne prostriedky nápravy, máte ako dotknutá osoba
+              právo podať v zmysle článku 77 Nariadenia sťažnosť Úradu na ochranu osobných údajov SR, ak sa domnievate,
+              že spracúvanie osobných údajov, ktoré sa Vás týkajú, je v rozpore s Nariadením alebo zákonom o ochrane
+              osobných údajov.
+            </li>
+          </ul>
+          <p>
+            Ako dotknutá osoba máte tiež právo kedykoľvek namietať z dôvodov týkajúcich sa konkrétnej situácie proti
+            spracúvaniu Vašich osobných údajov, taktiež ak je spracúvanie nevyhnutné na účely oprávnených záujmov, ktoré
+            sledujeme ako prevádzkovateľ alebo tretia strana (okrem spracúvania vykonávanom orgánmi verejnej moci pri
+            plnení ich úloh), s výnimkou prípadov, keď nad takýmito záujmami prevažujú Vaše záujmy alebo základné práva
+            a slobody ako dotknutej osoby, ktoré si vyžadujú ochranu osobných údajov (najmä ak je dotknutou osobou dieťa).
+          </p>
+          <p>
+            Legia, a.s., Bratislavská 9, 911 05 Trenčín prijala ako prevádzkovateľ informačného systému všetky primerané
+            personálne, organizačné a technické opatrenia za účelom maximálnej ochrany Vašich osobných údajov s cieľom
+            v čo najväčšej miere znížiť riziko ich zneužitia, úniku a podobne. V zmysle našej povinnosti vyplývajúcej
+            z článku 34 Nariadenia Vám ako dotknutým osobám oznamujeme, že ak nastane situácia, že ako prevádzkovateľ
+            poručíme ochranu Vašich osobných údajov spôsobom, ktorý pravdepodobne povedie k vysokému riziku pre práva
+            a slobody fyzických osôb, bez zbytočného odkladu Vám tuto skutočnosť oznámime.
+          </p>
+          <p class="legal__note">
+            UPOZORNENIE: z dôvodu dodržiavania zásady minimalizácie sú všetky Vami poskytnuté osobné údaje nevyhnutnou
+            zákonnou alebo zmluvnou požiadavkou pre naplnenie účelu ich spracúvania. Neposkytnutie povinných údajov
+            nevyhnutných na uzatvorenie zmluvy môže mať za následok neuzavretie zmluvného vzťahu.
+          </p>
+        </section>
+
+        <section class="legal__draft" aria-labelledby="cookies">
+          <p class="legal__flag">NÁVRH – na schválenie. Pred spustením webu musí text schváliť spoločnosť alebo jej právnik.</p>
+          <h2 id="cookies">4. Cookies</h2>
+          <p>
+            Ak s tým súhlasíte v lište na webe, používame službu Google Analytics 4 od spoločnosti Google Ireland
+            Limited na meranie návštevnosti: ktoré stránky sa čítajú, odkiaľ návštevníci prichádzajú, z akého
+            zariadenia a či nás kontaktovali (klik na telefón alebo e-mail, odoslaný formulár). Pomáha nám to web
+            zlepšovať. Právnym základom je váš súhlas. Reklamné funkcie máme vypnuté.
+          </p>
+          <ul>
+            <li><strong>_ga</strong> a <strong>_ga_&lt;ID&gt;</strong> – rozlíšenie návštevníkov a relácií, platnosť do 2 rokov.</li>
+            <li>Vašu voľbu si pamätáme v prehliadači (úložisko „legia-cookies“) 6 mesiacov, potom sa opýtame znova.</li>
+          </ul>
+          <p>
+            Údaje môže Google spracúvať aj v USA na základe rámca ochrany údajov EÚ – USA (Data Privacy Framework).
+            Bez súhlasu sa Google Analytics vôbec nenačíta. Súhlas môžete kedykoľvek odvolať tlačidlom
+            „Nastavenia cookies“ v pätičke webu.
+          </p>
+          <p>
+            Mapa od Google sa načíta až po kliknutí na „Zobraziť mapu“; Google pritom môže použiť vlastné cookies.
+          </p>
+        </section>
+
+        <section aria-labelledby="kontakt-oou">
+          <h2 id="kontakt-oou">5. Kontakt</h2>
+          <p>
+            V prípade akýchkoľvek otázok súvisiacich s ochranou Vašich osobných údajov vrátane uplatnenia Vašich práv
+            v zmysle Nariadenia a zákona o ochrane osobných údajov Vás prosím, aby ste kontaktovali nás alebo sa obráťte
+            na našu zodpovednú osobu (pokiaľ je určená):
+          </p>
+          <p>
+            Kontaktné údaje: emailová adresa <a href={`mailto:${company.email}`}>{company.email}</a>
+            alebo telefónne číslo <a href={company.phoneHref}>032/6521285</a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .legal { padding-top: var(--space-7); }
+  .legal__grid { display: grid; gap: var(--space-7); }
+  .legal__body { max-width: 46rem; }
+  .legal__lead { font-size: var(--fs-md); line-height: 1.55; }
+  .legal h2 { font-size: var(--fs-lg); margin: var(--space-7) 0 var(--space-4); scroll-margin-top: calc(var(--header-h) + var(--space-5)); }
+  .legal p { margin-bottom: var(--space-4); }
+  .legal ul { display: grid; gap: var(--space-3); padding-left: 1.2rem; list-style: disc; margin-bottom: var(--space-4); }
+  .legal u { text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+  .legal__facts { display: grid; gap: 0; margin: var(--space-5) 0; border-top: 1px solid var(--c-rule); }
+  .legal__facts div { display: grid; gap: var(--space-1); padding: var(--space-3) 0; border-bottom: 1px solid var(--c-rule); }
+  .legal__facts dt { font-weight: 650; font-size: var(--fs-sm); color: var(--c-ink-soft); }
+  .legal__facts dd { margin: 0; }
+  .legal__note { padding: var(--space-4) var(--space-5); background: var(--c-steel); border-radius: var(--r-md); font-size: var(--fs-sm); }
+  .legal__draft { margin-top: var(--space-7); padding: var(--space-5); border: 2px dashed var(--c-red); border-radius: var(--r-md); }
+  .legal__draft h2 { margin-top: var(--space-3); }
+  .legal__flag { font-weight: 700; color: var(--c-red-press); }
+
+  .legal__toc { font-size: var(--fs-sm); }
+  .legal__toc-title { font-weight: 700; font-stretch: var(--semi-wide); margin-bottom: var(--space-3); }
+  .legal__toc ol { display: grid; gap: var(--space-2); padding-left: 1.2rem; }
+  .legal__toc a { color: var(--c-ink-soft); }
+  .legal__toc a:hover { color: var(--c-ink); }
+  .legal__docs { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--c-rule); }
+  .legal__docs a { color: var(--c-blue-text); font-weight: 600; }
+
+  @media (min-width: 64rem) {
+    .legal__grid { grid-template-columns: 15rem minmax(0, 46rem); justify-content: space-between; }
+    .legal__toc { position: sticky; top: calc(var(--header-h) + var(--space-5)); align-self: start; order: 2; }
+  }
+</style>
